@@ -1826,17 +1826,9 @@ function initBespokeTransition(toIdx) {
   if (toIdx === 1) {
     transType = 'liquid-wave';
   } else if (toIdx === 2) {
-    transType = 'bubble-surge';
-    transBubbles = Array.from({ length: 28 }, () => ({
-      x: 16 + Math.random() * (FW - 32),
-      y: FH + 20 + Math.random() * 240,
-      r: 10 + Math.random() * 28,
-      vy: 14 + Math.random() * 14,
-      wob: Math.random() * Math.PI * 2,
-      col: ['#f3be7a', '#ffe5bd', '#7ea8ff', '#58c992', '#ff967d'][Math.floor(Math.random() * 5)]
-    }));
-  } else if (toIdx === 3) {
     transType = 'none';
+  } else if (toIdx === 3) {
+    transType = 'ecg-scan';
   } else if (toIdx === 4) {
     transType = 'none';
   } else if (toIdx === 5) {
