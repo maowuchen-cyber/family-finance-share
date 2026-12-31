@@ -370,6 +370,45 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  .dl-subbar {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 8px; font-family: var(--hand); font-size: 12.5px;
+    color: rgba(255, 240, 220, 0.64);
+    position: relative; z-index: 45;
+  }
+  .dl-replay-link {
+    background: none; border: none; padding: 2px 4px;
+    font-family: var(--hand); font-size: 12.5px; font-weight: 700;
+    color: var(--gold); cursor: pointer;
+  }
+  .dl-modal-backdrop {
+    position: absolute; inset: 0; z-index: 80;
+    background: rgba(14, 8, 5, 0.72); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+  }
+  .dl-modal-backdrop.show { display: flex; }
+  .dl-modal-card {
+    width: 100%; max-width: 300px;
+    background: linear-gradient(160deg, #3a2215, #22130b);
+    border: 1px solid rgba(245, 214, 155, 0.30);
+    border-radius: 22px; padding: 22px 20px 18px;
+    text-align: center; box-shadow: 0 22px 48px rgba(0,0,0,0.65);
+  }
+  .dl-modal-title {
+    font-family: var(--hand); font-size: 20px; font-weight: 700;
+    color: #fff8ee; margin: 0 0 8px;
+  }
+  .dl-modal-desc {
+    font-family: var(--hand); font-size: 14.5px; line-height: 1.55;
+    color: rgba(255, 242, 224, 0.84); margin: 0 0 16px;
+  }
+  .dl-modal-btn {
+    width: 100%; border: none; border-radius: 999px; padding: 11px 16px;
+    background: linear-gradient(135deg, #ffe2b6, #e6a862);
+    color: #2c170b; font-family: var(--hand); font-size: 15.5px; font-weight: 700;
+    cursor: pointer;
+  }
+
   /* Right Side Panel */
   .side-panel {
     width: 410px; max-width: 100%;
@@ -530,8 +569,21 @@
           <div class="sw on" id="privacySw"></div>
         </div>
 
-        <button class="cta-btn" id="btnShare" style="margin-top:10px;">再看一遍我的咖啡手账 ↺</button>
+        <button class="cta-btn" id="btnDownload" style="margin-top:10px;">我也要生成我的 2026 咖啡手账</button>
+        <div class="dl-subbar">
+          <button class="dl-replay-link" id="btnShare">再看一遍 ↺</button>
+          <span>·</span>
+          <span>家庭财务师 · 数据只留本机</span>
+        </div>
       </section>
+
+      <div class="dl-modal-backdrop" id="dlModal">
+        <div class="dl-modal-card">
+          <h3 class="dl-modal-title" id="dlModalTitle">☕ 家庭财务师 · 即将上架</h3>
+          <p class="dl-modal-desc" id="dlModalDesc">全自动整理账单、纯本机离线零上传，目前正在 TestFlight 内测打磨中。正式上架 App Store 后，即可一键生成你的专属年度咖啡手账！</p>
+          <button class="dl-modal-btn" id="btnCloseDlModal">知道了</button>
+        </div>
+      </div>
 
       <div class="toast" id="toast">已保存限量咖啡手账小票！</div>
     </div>
@@ -580,6 +632,8 @@
 
 <script>
 const SLIDE_NAMES = ['01 网红杯砸小黑', '02 矿泉水对比', '03 巨型弹飞气泡', '04 真实心电图', '05 纸飞机最远杯', '06 限量手账小票'];
+// 预留下载链接：正式上架 App Store 或开放 TestFlight 公开链接后，只需填在这里即可自动生效！
+const APP_DOWNLOAD_URL = '';
 let currentSlide = 0;
 let slideEnteredAt = performance.now();
 let privacyOn = true;
@@ -911,7 +965,7 @@ document.addEventListener('pointerdown', (e) => {
 
 // Smart Tap Navigation (never hijacks buttons or slide 2 bubbles!)
 phoneScreen.addEventListener('click', (e) => {
-  if (e.target.closest('button, .mini-pill-bar, .privacy-row, .zine-wrap, .icon-btn')) return;
+  if (e.target.closest('button, .mini-pill-bar, .privacy-row, .zine-wrap, .icon-btn, .dl-modal-backdrop, .dl-subbar')) return;
   CafeAudio.start();
   const r = phoneScreen.getBoundingClientRect();
   const lx = e.clientX - r.left, ly = e.clientY - r.top;
@@ -1018,6 +1072,30 @@ document.getElementById('privacyRow').onclick = (e) => {
 document.getElementById('btnShare').onclick = (e) => {
   e.stopPropagation();
   goTo(0);
+};
+const dlModal = document.getElementById('dlModal');
+document.getElementById('btnDownload').onclick = (e) => {
+  e.stopPropagation();
+  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+  if (APP_DOWNLOAD_URL) {
+    if (isWeChat) {
+      document.getElementById('dlModalTitle').textContent = '在浏览器中打开下载';
+      document.getElementById('dlModalDesc').textContent = '微信内无法直接跳转 App Store，请轻点右上角「···」→ 选择「在默认浏览器中打开」即可下载家庭财务师！';
+      dlModal.classList.add('show');
+    } else {
+      window.open(APP_DOWNLOAD_URL, '_blank', 'noopener');
+    }
+  } else {
+    dlModal.classList.add('show');
+  }
+};
+document.getElementById('btnCloseDlModal').onclick = (e) => {
+  e.stopPropagation();
+  dlModal.classList.remove('show');
+};
+dlModal.onclick = (e) => {
+  e.stopPropagation();
+  if (e.target === dlModal) dlModal.classList.remove('show');
 };
 
 // Touch swipe navigation for WeChat / iPhone Safari
