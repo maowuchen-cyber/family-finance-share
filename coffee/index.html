@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta property="og:title" content="我的 2026 咖啡因手账特辑 · 家庭财务师" />
+<meta property="og:description" content="翻开看看今年一共喝了多少杯咖啡、最爱哪一家、哪天咖啡因过载，还有小黑全程陪你逛！" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<title>2026 咖啡因手账特辑 · 家庭财务师</title>
+<style>
+  :root {
+    --bg: #0f0a08;
+    --text: #fff9f2;
+    --muted: #c2b1a3;
+    --crema: #f2be7a;
+    --gold: #ffe09e;
+    --coral: #ff7f66;
+    --hand: "ZCOOL KuaiLe", "HanziPen SC", "Hannotate SC", "Wawati SC", "PingFang SC", cursive;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "PingFang SC", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(960px 620px at 26% 12%, #3a2114 0%, var(--bg) 62%);
+    color: var(--text);
+    font-family: var(--sans);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .workspace {
+    display: flex; align-items: center; justify-content: center;
+    gap: 44px; max-width: 1140px; width: 100%; flex-wrap: wrap;
+  }
+
+  /* iPhone 14 Pro Frame */
+  .phone-frame {
+    position: relative; width: 378px; height: 798px;
+    border-radius: 54px; padding: 10px;
+    background: linear-gradient(145deg, #523b2e, #19110d);
+    box-shadow: 0 36px 84px rgba(0,0,0,0.75), inset 0 0 0 1px rgba(255,235,210,0.16);
+    flex-shrink: 0;
+  }
+  .phone-screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 44px; overflow: hidden;
+    background: #1b110b; user-select: none;
+  }
+  .dynamic-island {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 106px; height: 28px; background: #050404; border-radius: 999px;
+    z-index: 60; pointer-events: none;
+  }
+  .side-panel { display: none !important; }
+  @media (max-width: 520px) {
+    body { padding: 0; background: #1b110b; overflow: hidden; }
+    .workspace { max-width: none; gap: 0; }
+    .phone-frame {
+      width: 100vw; height: 100dvh; border-radius: 0; padding: 0;
+      background: #1b110b; box-shadow: none;
+    }
+    .phone-screen { border-radius: 0; }
+    .dynamic-island { display: none; }
+    .prog-row { top: calc(env(safe-area-inset-top, 10px) + 10px); }
+    .topbar { top: calc(env(safe-area-inset-top, 10px) + 22px); }
+    .slide { padding-top: calc(env(safe-area-inset-top, 10px) + 64px); }
+  }
+
+  /* Two Full-Bleed Canvases: Back FX + Top Character/Props Layer */
+  #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  #charCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 32; pointer-events: none; }
+
+  .prog-row {
+    position: absolute; top: 50px; left: 16px; right: 16px;
+    display: flex; gap: 5px; z-index: 55;
+  }
+  .prog-seg {
+    flex: 1; height: 2.5px; border-radius: 99px;
+    background: rgba(255,240,220,0.22); overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #fff7ea, var(--crema));
+    transition: width 0.45s cubic-bezier(.22,1,.36,1);
+  }
+  .prog-seg.done .prog-fill, .prog-seg.active .prog-fill { width: 100%; }
+
+  .topbar {
+    position: absolute; top: 61px; left: 18px; right: 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 55; pointer-events: none;
+  }
+  .brand-tag {
+    font-family: var(--hand);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.6px;
+    color: rgba(255,244,230,0.88);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .brand-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--crema); box-shadow: 0 0 8px var(--crema);
+  }
+  .topbar-actions {
+    display: flex; align-items: center; gap: 7px; pointer-events: auto;
+  }
+  .icon-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,240,220,0.14);
+    border: 1px solid rgba(255,240,220,0.20);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; cursor: pointer; pointer-events: auto;
+    backdrop-filter: blur(8px); transition: all 0.2s ease;
+  }
+  .icon-btn.music-on {
+    background: rgba(232, 170, 99, 0.28);
+    border-color: rgba(245, 214, 155, 0.58);
+    box-shadow: 0 0 12px rgba(232, 170, 99, 0.36);
+    animation: musicPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes musicPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    padding: 98px 22px 26px;
+    display: flex; flex-direction: column;
+    z-index: 20;
+    opacity: 0; transform: translateX(34px) scale(0.965);
+    pointer-events: none;
+    transition: opacity 0.42s cubic-bezier(.22,1,.36,1), transform 0.50s cubic-bezier(.22,1,.36,1);
+  }
+  .slide.exit-left {
+    opacity: 0; transform: translateX(-34px) scale(0.96);
+  }
+  .slide.exit-right {
+    opacity: 0; transform: translateX(34px) scale(0.96);
+  }
+  .slide.active {
+    opacity: 1; transform: translateX(0) scale(1); pointer-events: auto;
+  }
+  /* Staggered editorial choreography for incoming slide elements */
+  .slide > * {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.44s cubic-bezier(.22,1,.36,1), transform 0.50s cubic-bezier(.22,1,.36,1);
+  }
+  .slide.active > * { opacity: 1; transform: translateY(0); }
+  .slide.active > *:nth-child(1) { transition-delay: 0.03s; }
+  .slide.active > *:nth-child(2) { transition-delay: 0.09s; }
+  .slide.active > *:nth-child(3) { transition-delay: 0.15s; }
+  .slide.active > *:nth-child(4) { transition-delay: 0.21s; }
+  .slide.active > *:nth-child(5) { transition-delay: 0.27s; }
+  /* Slide 5 special: Thermal receipt print-out emergence! */
+  .slide[data-slide="5"] .zine-wrap {
+    transform: translateY(-68px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.68s cubic-bezier(.22,1.16,.36,1) 0.08s, opacity 0.42s ease 0.06s;
+  }
+  .slide[data-slide="5"].active .zine-wrap {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  /* Playful Handwritten Typography */
+  .hand { font-family: var(--hand); }
+  .kicker {
+    font-family: var(--hand);
+    font-size: 14px; font-weight: 700; letter-spacing: 1px;
+    color: var(--crema); margin-bottom: 4px;
+  }
+  .headline {
+    font-family: var(--hand);
+    font-size: 31px; line-height: 1.24; font-weight: 700;
+    margin: 0 0 8px; color: #fffaf2;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  }
+  .subcopy {
+    font-family: var(--hand);
+    font-size: 16px; line-height: 1.5;
+    color: rgba(255, 242, 226, 0.86); margin: 0;
+  }
+  .mega-num {
+    font-family: var(--hand);
+    font-size: 64px; font-weight: 700; line-height: 0.98;
+    margin: 4px 0 6px;
+    background: linear-gradient(180deg, #fffdf8 10%, #f5c682 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(242, 190, 122, 0.30));
+  }
+  .mega-num.hot {
+    background: linear-gradient(180deg, #fff6f0 0%, #ff8566 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .mega-num .u { font-size: 24px; margin-left: 4px; }
+
+  .mini-pill-bar {
+    display: inline-flex; gap: 5px; margin-top: 8px;
+    background: rgba(255,240,220,0.10);
+    border: 1px solid rgba(255,232,200,0.18);
+    padding: 3px; border-radius: 999px;
+    align-self: flex-start; position: relative; z-index: 40;
+  }
+  .mini-btn {
+    appearance: none; border: none; background: transparent;
+    font-family: var(--hand); font-size: 13.5px; font-weight: 700;
+    color: rgba(255,242,226,0.74);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .mini-btn.active {
+    background: linear-gradient(135deg, #f8d49c, #e3a25d);
+    color: #261308; box-shadow: 0 3px 10px rgba(242, 190, 122, 0.34);
+  }
+
+  .glass-note {
+    background: rgba(255, 244, 228, 0.09);
+    border: 1px dashed rgba(255, 226, 190, 0.24);
+    border-radius: 20px; padding: 12px 14px;
+    backdrop-filter: blur(10px);
+  }
+
+  .cta-btn {
+    margin-top: auto; width: 100%;
+    padding: 14px 18px; border-radius: 999px; border: none;
+    background: linear-gradient(135deg, #ffe2b3, #e6a862);
+    color: #261207; font-family: var(--hand);
+    font-size: 18px; font-weight: 700; letter-spacing: 0.8px;
+    cursor: pointer; box-shadow: 0 12px 26px rgba(230, 168, 98, 0.34);
+    position: relative; z-index: 45; transition: transform 0.15s ease;
+  }
+  .cta-btn:active { transform: scale(0.97); }
+
+  .hint-foot {
+    text-align: center; font-family: var(--hand);
+    font-size: 13px; color: rgba(255,240,220,0.55);
+    margin-top: auto; padding-top: 6px;
+  }
+
+  /* =========================================================
+     SLIDE 5: Share-Worthy Tactile Coffee Zine / Receipt Poster!
+     ========================================================= */
+  .zine-wrap {
+    position: relative;
+    margin-top: 54px;
+    perspective: 900px;
+    z-index: 38;
+  }
+  .zine-paper {
+    position: relative;
+    background: #fcf6ea;
+    color: #2d1c12;
+    border-radius: 18px 18px 6px 6px;
+    padding: 24px 18px 14px;
+    box-shadow: 0 22px 44px rgba(0,0,0,0.55), 0 0 0 1px rgba(120, 82, 48, 0.16);
+    transform: rotate(-1.2deg);
+    transition: transform 0.16s ease-out;
+    overflow: hidden;
+  }
+  /* Zigzag thermal receipt bottom edge */
+  .zine-paper::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 8px;
+    background: linear-gradient(135deg, transparent 33.33%, #1b110b 33.33%, #1b110b 66.66%, transparent 66.66%),
+                linear-gradient(225deg, transparent 33.33%, #1b110b 33.33%, #1b110b 66.66%, transparent 66.66%);
+    background-size: 12px 16px;
+    background-position: 0 -8px;
+  }
+  /* Authentic subtle coffee cup ring stain on the paper! */
+  .coffee-stain {
+    position: absolute; right: -26px; top: 38px;
+    width: 118px; height: 118px; border-radius: 50%;
+    border: 6px solid rgba(152, 92, 44, 0.13);
+    box-shadow: inset 0 0 0 2px rgba(152, 92, 44, 0.08), 0 0 8px rgba(152, 92, 44, 0.07);
+    pointer-events: none;
+  }
+  /* Washi tape at top center */
+  .washi-tape {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(2deg);
+    width: 84px; height: 22px;
+    background: rgba(242, 190, 122, 0.72);
+    border-left: 2px dotted rgba(255,255,255,0.5);
+    border-right: 2px dotted rgba(255,255,255,0.5);
+    z-index: 42;
+    pointer-events: none;
+  }
+  .zine-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; letter-spacing: 1.2px; color: #8c6a50;
+    border-bottom: 1.5px dashed rgba(94, 60, 34, 0.22);
+    padding-bottom: 8px; margin-bottom: 10px;
+  }
+  .zine-title {
+    font-family: var(--hand); font-size: 32px; font-weight: 700;
+    color: #2b160c; margin: 0 0 4px; line-height: 1.1;
+  }
+  .zine-sub {
+    font-family: var(--hand); font-size: 14.5px; color: #6e4e38;
+    margin: 0 0 11px; line-height: 1.4;
+  }
+  /* Playful tilted die-cut stickers */
+  .sticker-row {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;
+  }
+  .sticker {
+    font-family: var(--hand); font-size: 12.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1.5px solid #2b160c;
+    box-shadow: 2px 2px 0 #2b160c;
+  }
+  .st-1 { background: #ffe08a; color: #2b160c; transform: rotate(-2.5deg); }
+  .st-2 { background: #ff9c82; color: #2b160c; transform: rotate(2deg); }
+  .st-3 { background: #b8e6c8; color: #193322; transform: rotate(-1.5deg); }
+
+  .zine-receipt-lines {
+    border-top: 1.5px dashed rgba(94, 60, 34, 0.22);
+    border-bottom: 1.5px dashed rgba(94, 60, 34, 0.22);
+    padding: 9px 0; margin-bottom: 10px;
+    display: flex; flex-direction: column; gap: 6px;
+    font-size: 12.5px;
+  }
+  .zr-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .zr-row .k { color: #7a5c45; font-family: var(--hand); font-size: 14px; }
+  .zr-row .v { font-weight: 800; color: #26140a; font-variant-numeric: tabular-nums; }
+  .zine-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 6px;
+  }
+  .zine-stamp {
+    font-family: var(--hand); font-size: 12px; font-weight: 700;
+    color: #c8442a; border: 2px solid #c8442a;
+    padding: 2px 8px; border-radius: 8px; transform: rotate(-7deg);
+  }
+  .zine-barcode {
+    display: flex; gap: 2px; height: 22px; align-items: stretch; opacity: 0.72;
+  }
+  .zine-barcode span { background: #2b160c; display: block; }
+
+  .privacy-row {
+    margin-top: 12px; padding: 10px 14px; border-radius: 16px;
+    background: rgba(255,244,228,0.09); border: 1px solid rgba(255,228,196,0.16);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    position: relative; z-index: 42; cursor: pointer;
+  }
+  .privacy-row .t { font-family: var(--hand); font-size: 14.5px; font-weight: 700; color: #fff8ee; }
+  .sw {
+    width: 40px; height: 22px; border-radius: 999px;
+    background: rgba(255,240,220,0.22); position: relative; flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .sw.on { background: #e8aa63; }
+  .sw::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    transition: transform 0.2s cubic-bezier(.22,1,.36,1);
+  }
+  .sw.on::after { transform: translateX(18px); }
+
+  .toast {
+    position: absolute; bottom: 86px; left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: rgba(28, 15, 9, 0.94); border: 1px solid rgba(245, 214, 155, 0.40);
+    color: #fffaf0; font-family: var(--hand); font-size: 14px;
+    padding: 8px 16px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 70; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Right Side Panel */
+  .side-panel {
+    width: 410px; max-width: 100%;
+    display: flex; flex-direction: column; gap: 15px;
+  }
+  .side-panel h1 { margin: 0; font-family: var(--hand); font-size: 28px; line-height: 1.25; }
+  .side-panel p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+  .panel-box {
+    background: rgba(255,242,226,0.045); border: 1px solid rgba(255,232,200,0.10);
+    border-radius: 22px; padding: 15px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .panel-lbl { font-family: var(--hand); font-size: 14px; font-weight: 700; color: var(--crema); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    appearance: none; border: 1px solid rgba(255,232,200,0.16);
+    background: rgba(255,240,220,0.05); color: var(--text);
+    padding: 6px 12px; border-radius: 999px;
+    font-family: var(--hand); font-size: 14px; cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .chip:hover { background: rgba(255,240,220,0.12); }
+  .chip.active {
+    background: linear-gradient(135deg, #f7d094, #da9550);
+    border-color: transparent; color: #261207; font-weight: 700;
+  }
+  .bullets {
+    margin: 0; padding-left: 18px;
+    font-size: 12.8px; color: #e2d4c8; line-height: 1.72;
+  }
+</style>
+</head>
+<body>
+
+<div class="workspace">
+  <!-- iPhone 14 Pro Live Preview -->
+  <div class="phone-frame">
+    <div class="phone-screen" id="phoneScreen">
+      <div class="dynamic-island"></div>
+      <canvas id="fxCanvas"></canvas>
+      <canvas id="charCanvas"></canvas>
+
+      <div class="prog-row" id="progRow"></div>
+      <div class="topbar">
+        <div class="brand-tag"><span class="brand-dot"></span> 2026 咖啡因手账特辑</div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnMusic" title="背景音乐开关">🔇</button>
+          <button class="icon-btn" id="btnRestart" title="重播">↺</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 0: Organic Tumbling Cups + Coffee Beans -->
+      <section class="slide active" data-slide="0">
+        <div class="kicker">00 · 年度开篇</div>
+        <h2 class="headline" id="cCoverTitle">今年借来的清醒，<br>一共这么多杯</h2>
+        <div class="mega-num"><span id="numCups">186</span><span class="u">杯</span></div>
+        <p class="subcopy" id="cCoverSub">从早八工位到深夜街角，每一口苦香都算数。</p>
+        <button class="cta-btn" id="btnStart">翻开我的 2026</button>
+      </section>
+
+      <!-- SLIDE 1: Coffee Volume vs 130 Mineral Water Bottles -->
+      <section class="slide" data-slide="1">
+        <div class="kicker">01 · 全年液量</div>
+        <div class="mega-num" style="font-size:52px;"><span id="numLiters">65.1</span><span class="u">升</span></div>
+        <p class="subcopy">日均 <strong>76.4 mg</strong> 咖啡因，刚好灌满 <strong><span id="numBottles">0</span> 瓶矿泉水</strong>。</p>
+        <div style="position:absolute;bottom:122px;right:116px;max-width:200px;text-align:right;pointer-events:none;">
+          <div class="hand" style="font-size:16px;font-weight:700;color:#fff5e4;line-height:1.45;text-shadow:0 2px 8px rgba(0,0,0,0.35);">“平均每 2 天 1 杯，<br>刚好接住所有犯困时刻”</div>
+        </div>
+        <div class="hint-foot">轻点右侧继续 ›</div>
+      </section>
+
+      <!-- SLIDE 2: Giant Exaggerated Physics Brand Bubbles -->
+      <section class="slide" data-slide="2">
+        <div class="kicker">02 · 你的风味版图</div>
+        <h2 class="headline" style="font-size:27px;margin-bottom:4px;" id="cBrandTitle">14 个品牌里，<span style="color:var(--gold);">Manner</span> 最懂你</h2>
+        <p class="subcopy" style="font-size:15px;" id="cBrandSub">64 次下单占了三分之一，还偶遇了 5 家独立小店。</p>
+        <div class="hint-foot">轻点空白处继续 ›</div>
+      </section>
+
+      <!-- SLIDE 3: Realistic P-QRS-T Heartbeat ECG -->
+      <section class="slide" data-slide="3">
+        <div class="kicker" style="color:var(--coral);">03 · 咖啡因峰值</div>
+
+        <div class="mini-pill-bar" id="crazySwitch" style="margin-top:2px;margin-bottom:8px;">
+          <button class="mini-btn active" data-mode="day">最猛一天</button>
+          <button class="mini-btn" data-mode="week">最猛一周</button>
+          <button class="mini-btn" data-mode="month">最猛一月</button>
+        </div>
+
+        <div style="display:flex;align-items:baseline;justify-content:space-between;">
+          <div class="mega-num hot" style="font-size:54px;margin:0;"><span id="crazyVal">4</span><span class="u" id="crazyU">杯</span></div>
+          <div class="hand" style="font-size:18px;color:#ff947a;font-weight:700;" id="bpmReadout">♥ 128 BPM</div>
+        </div>
+        <p class="subcopy" id="crazyCopy" style="font-size:15px;">
+          <strong>10 月 14 日</strong> · 从早八冰美式到深夜拿铁，连续 4 杯。
+        </p>
+
+        <div class="hint-foot">轻点右侧继续 ›</div>
+      </section>
+
+      <!-- SLIDE 4: Farthest Coffee -->
+      <section class="slide" data-slide="4">
+        <div class="kicker">04 · 最远的一杯</div>
+        <div class="mega-num" style="font-size:56px;"><span id="numDist">2,890</span><span class="u">km</span></div>
+        <p class="subcopy" id="cFarSub">离家最远的那口熟悉风味，落在东京街头。</p>
+
+        <div class="glass-note" style="margin-top:auto;margin-bottom:6px;">
+          <div class="hand" style="font-size:13px;color:var(--gold);">2026.08.16 · 15:42</div>
+          <div class="hand" style="font-size:21px;font-weight:700;margin:2px 0;">% Arabica · 东京表参道</div>
+          <div class="hand" style="font-size:14px;color:rgba(255,242,226,0.82);" id="cFarQuote">“走得再远，手里那杯拿铁的香气依然熟悉。”</div>
+        </div>
+        <div class="hint-foot">轻点右侧领取纪念小票 ›</div>
+      </section>
+
+      <!-- SLIDE 5: Share-Worthy Tactile Coffee Zine / Receipt with Coffee Stain & Stickers! -->
+      <section class="slide" data-slide="5">
+        <div class="kicker" style="margin-bottom:4px;">FINAL · 你的 2026 限量咖啡手账小票</div>
+
+        <div class="zine-wrap">
+          <div class="washi-tape"></div>
+          <div class="zine-paper" id="zinePaper">
+            <div class="coffee-stain"></div>
+            <div class="zine-head">
+              <span id="zNo">NO. 2026-COFFEE</span>
+              <span>LIMITED ZINE</span>
+            </div>
+            <h3 class="zine-title" id="cZineTitle">深烘续命大师 ☕</h3>
+            <p class="zine-sub" id="cZineQuote">“别人靠早睡重启人生，我靠双份浓缩烘焙周一。”</p>
+
+            <div class="sticker-row">
+              <span class="sticker st-1" id="st1">#Manner股东</span>
+              <span class="sticker st-2" id="st2">#单日4杯狂人</span>
+              <span class="sticker st-3" id="st3">#130瓶矿泉水</span>
+            </div>
+
+            <div class="zine-receipt-lines">
+              <div class="zr-row"><span class="k">全年续命杯数</span><span class="v" id="zrCups">186 杯 / 65.1 L</span></div>
+              <div class="zr-row"><span class="k">日均咖啡因</span><span class="v" id="zrCaff">76.4 mg / 天</span></div>
+              <div class="zr-row"><span class="k">打卡品牌数</span><span class="v" id="zrBrands">14 家（含 5 家独立店）</span></div>
+              <div class="zr-row"><span class="k">最远一杯</span><span class="v" id="zrFar">2,890 km · 东京表参道</span></div>
+              <div class="zr-row" id="spendLine" style="display:none;"><span class="k">年度咖啡花销</span><span class="v" id="zrSpend">¥4,286</span></div>
+            </div>
+
+            <div class="zine-foot">
+              <div class="zine-stamp">真香续命认证</div>
+              <div class="zine-barcode">
+                <span style="width:2px"></span><span style="width:4px"></span><span style="width:1px"></span>
+                <span style="width:3px"></span><span style="width:2px"></span><span style="width:5px"></span>
+                <span style="width:1px"></span><span style="width:3px"></span><span style="width:2px"></span>
+                <span style="width:4px"></span><span style="width:1px"></span><span style="width:2px"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-row" id="privacyRow">
+          <div class="t">隐藏具体花销金额（纯晒手账小票）</div>
+          <div class="sw on" id="privacySw"></div>
+        </div>
+
+        <button class="cta-btn" id="btnShare" style="margin-top:10px;">再看一遍我的咖啡手账 ↺</button>
+      </section>
+
+      <div class="toast" id="toast">已保存限量咖啡手账小票！</div>
+    </div>
+  </div>
+
+  <!-- Right Side Interactive Guide -->
+  <div class="side-panel">
+    <h1>2026 咖啡特辑 · 7 大细节全升级</h1>
+    <p>把你提的 7 点全部打磨到位了，点击下方快速跳屏，或直接点手机里的互动彩蛋：</p>
+
+    <div class="panel-box">
+      <div class="panel-lbl">🎲 10 组随机文案池（点一次切换一套，全部不重样）</div>
+      <div class="chips">
+        <button class="chip active" id="btnCoffeeCopy">🎲 换一套文案（当前 1 / 10）</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-lbl">模拟不同真实杯数（看杯山等比缩放 + 小黑坐山顶）</div>
+      <div class="chips" id="cupCountChips">
+        <button class="chip" data-cups="28">28 杯（1:1 真实掉落）</button>
+        <button class="chip active" data-cups="186">186 杯（约占半屏）</button>
+        <button class="chip" data-cups="320">320 杯（高耸杯山）</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-lbl">快速跳屏体验</div>
+      <div class="chips" id="slideChips"></div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-lbl">7 点升级逐项验收</div>
+      <ul class="bullets">
+        <li><strong>1. 小黑毛球贯穿 6 幕 + 丰富表情</strong>：被杯子压扁翻白眼、拿电脑快步走、阳光下慢散步满足弯眼、气泡里斜眼偷瞄、心电图上苦到扁扁眼、骑纸飞机远行、趴在最终手账小票上喝咖啡！</li>
+        <li><strong>2. 网红杯掉落压扁小黑 + 飘落咖啡豆</strong>：第 1 幕不同形状网红杯（Manner/瑞幸/星巴克/冷萃瓶）砸落压住小黑，背景满屏旋转咖啡豆。</li>
+        <li><strong>3. 俏皮手写体</strong>：全屏切换为苹果原生手写体（翩翩体/手札体），活泼有温度。</li>
+        <li><strong>4. 咖啡 vs 130 瓶矿泉水动态对比</strong>：第 2 幕左侧注满 65.1L 咖啡桶、右侧矿泉水瓶“噼里啪啦”堆满整墙；还可在屏内切换「拿电脑狂走 / 阳光散步」！</li>
+        <li><strong>5. 超夸张巨型气泡</strong>：第 3 幕下方 70% 空间全给巨型弹性气泡，<strong>点任意气泡还能把它弹飞！</strong></li>
+        <li><strong>6. 真实心脏波动心电图</strong>：第 4 幕还原 P-QRS-T 真实波形，一眼看清日常平稳段、低谷与 128 BPM 咖啡因峰值。</li>
+        <li><strong>7. 立体手账小票海报</strong>：第 6 幕告别扁平卡片，升级为带和纸胶带、咖啡杯底水渍、歪斜贴纸、锯齿撕边与小黑探头喝咖啡的限量小票！</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const SLIDE_NAMES = ['01 网红杯砸小黑', '02 矿泉水对比', '03 巨型弹飞气泡', '04 真实心电图', '05 纸飞机最远杯', '06 限量手账小票'];
+let currentSlide = 0;
+let slideEnteredAt = performance.now();
+let privacyOn = true;
+let walkMode = 'work'; // 'work' | 'sun'
+let crazyMode = 'day'; // 'day' | 'week' | 'month'
+let totalRealCups = 186;
+let totalLitersVal = 65.1;
+let totalBottlesVal = 130;
+let shareHomeCity = '深圳';
+let shareRemoteCity = '东京';
+let shareHasSpend = false;
+
+const CRAZY_INFO = {
+  day:   { val: '4',  u: '杯', bpm: '♥ 128 BPM', copy: '<strong>10 月 14 日</strong> · 从早八冰美式到深夜拿铁，连续 4 杯。' },
+  week:  { val: '12', u: '杯', bpm: '♥ 112 BPM', copy: '<strong>10 月第 2 周</strong> · 连续 7 天满勤打卡，咖啡师见你就打奶泡。' },
+  month: { val: '26', u: '杯', bpm: '♥ 104 BPM', copy: '<strong>2026 年 10 月</strong> · 31 天里 26 天都在和咖啡因作伴。' }
+};
+
+// Privacy-first #d=<base64url-json> decoder (100% client-side, never sent to server!)
+function decodeSharePayload() {
+  try {
+    const h = window.location.hash || '';
+    const m = h.match(/[#&]d=([A-Za-z0-9_-]+)/);
+    if (!m) return null;
+    let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+  } catch (_) {
+    return null;
+  }
+}
+const SHARE_DATA = decodeSharePayload();
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const progRow = document.getElementById('progRow');
+const phoneScreen = document.getElementById('phoneScreen');
+
+slides.forEach(() => {
+  const s = document.createElement('div');
+  s.className = 'prog-seg'; s.innerHTML = '<div class="prog-fill"></div>';
+  progRow.appendChild(s);
+});
+const slideChips = document.getElementById('slideChips');
+SLIDE_NAMES.forEach((lbl, idx) => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (idx === 0 ? ' active' : '');
+  b.textContent = lbl; b.onclick = () => goTo(idx);
+  slideChips.appendChild(b);
+});
+
+// =========================================================
+// Upbeat Sunny Cafe Bossa-Pop BGM + Interactive Foley SFX Engine (100% Web Audio API)
+// =========================================================
+const CafeAudio = (() => {
+  let ctx = null, masterGain = null, bgmGain = null;
+  let enabled = true, playing = false, userMuted = false;
+  let seqTimer = null, stepIdx = 0, lastClinkAt = 0;
+
+  // Sunny Shibuya / Miyazaki Cafe Bossa-Pop Progression (~118 BPM, 8th-note steps!)
+  // Fmaj7 -> G7 -> Em7 -> Am7 -> Dm7 -> G9 -> Cmaj7 -> C6
+  const BARS = [
+    { bass: [174.61, 261.63], chord: [349.23, 440.00, 523.25, 659.25], mel: [659.25, null, 783.99, 880.00, 783.99, null, 659.25, 587.33] }, // Fmaj7
+    { bass: [196.00, 293.66], chord: [392.00, 493.88, 587.33, 698.46], mel: [783.99, null, 880.00, 987.77, 880.00, null, 783.99, 659.25] }, // G7
+    { bass: [164.81, 246.94], chord: [329.63, 392.00, 493.88, 587.33], mel: [783.99, 659.25, null, 587.33, 659.25, null, 783.99, null] },   // Em7
+    { bass: [220.00, 164.81], chord: [329.63, 440.00, 523.25, 659.25], mel: [880.00, null, 783.99, 659.25, 523.25, null, 659.25, 783.99] }, // Am7
+    { bass: [146.83, 220.00], chord: [293.66, 349.23, 440.00, 523.25], mel: [698.46, null, 659.25, 587.33, 523.25, null, 587.33, 659.25] }, // Dm7
+    { bass: [196.00, 246.94], chord: [349.23, 440.00, 493.88, 587.33], mel: [783.99, null, 880.00, 783.99, 659.25, 587.33, 659.25, null] }, // G9
+    { bass: [130.81, 196.00], chord: [261.63, 329.63, 392.00, 493.88], mel: [1046.5, null, 987.77, 880.00, 783.99, null, 659.25, 783.99] }, // Cmaj7
+    { bass: [130.81, 164.81], chord: [261.63, 329.63, 440.00, 523.25], mel: [880.00, 783.99, 659.25, null, 523.25, 659.25, 783.99, null] }  // C6
+  ];
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.72;
+      masterGain.connect(ctx.destination);
+
+      bgmGain = ctx.createGain();
+      bgmGain.gain.value = 0.0001;
+      bgmGain.connect(masterGain);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+
+  function updateBtn() {
+    const btn = document.getElementById('btnMusic');
+    if (!btn) return;
+    btn.textContent = (enabled && playing) ? '🎵' : '🔇';
+    btn.classList.toggle('music-on', enabled && playing);
+  }
+
+  // Bright, warm ukulele / acoustic guitar-like pluck for sunny chord comping
+  function playPluck(freq, startTime, dur, vol = 0.042) {
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const lp = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, startTime);
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2400, startTime);
+    lp.frequency.exponentialRampToValueAtTime(750, startTime + dur);
+
+    osc.connect(lp); lp.connect(g); g.connect(bgmGain);
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(vol, startTime + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+    osc.start(startTime); osc.stop(startTime + dur + 0.04);
+  }
+
+  // Sparkling marimba / glockenspiel-like cheerful melody note
+  function playMelody(freq, startTime, dur = 0.34, vol = 0.055) {
+    if (!ctx) return;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const g = ctx.createGain();
+    const g2 = ctx.createGain();
+
+    osc1.type = 'sine'; osc1.frequency.setValueAtTime(freq, startTime);
+    osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 2, startTime);
+    g2.gain.value = 0.16;
+
+    osc1.connect(g); osc2.connect(g2); g2.connect(g);
+    g.connect(bgmGain);
+
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(vol, startTime + 0.007);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+    osc1.start(startTime); osc2.start(startTime);
+    osc1.stop(startTime + dur + 0.03); osc2.stop(startTime + dur + 0.03);
+  }
+
+  // Bouncy root-fifth acoustic bass
+  function playBass(freq, startTime, dur = 0.38) {
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const lp = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, startTime);
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(420, startTime);
+    osc.connect(lp); lp.connect(g); g.connect(bgmGain);
+
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(0.14, startTime + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+    osc.start(startTime); osc.stop(startTime + dur + 0.04);
+  }
+
+  // Light crisp bossa shaker + cheerful woodblock rimshot
+  function playShaker(startTime, accent = false) {
+    if (!ctx) return;
+    const len = Math.floor(ctx.sampleRate * 0.032);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.3));
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5600;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(accent ? 0.032 : 0.015, startTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.032);
+    src.connect(hp); hp.connect(g); g.connect(bgmGain);
+    src.start(startTime);
+  }
+
+  function playWoodRim(startTime) {
+    if (!ctx) return;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(920, startTime);
+    osc.frequency.exponentialRampToValueAtTime(540, startTime + 0.03);
+    g.gain.setValueAtTime(0.042, startTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.035);
+    osc.connect(g); g.connect(bgmGain);
+    osc.start(startTime); osc.stop(startTime + 0.04);
+  }
+
+  function tickBGM() {
+    if (!ctx || !enabled || !playing) return;
+    const now = ctx.currentTime + 0.03;
+    const bar = BARS[Math.floor(stepIdx / 8) % BARS.length];
+    const sub = stepIdx % 8; // 8th-note steps inside each bar!
+
+    // Bossa-Pop cheerful chord rhythm: hits on 0, 3, 6 (classic bouncy syncopation!)
+    if (sub === 0 || sub === 3 || sub === 6) {
+      bar.chord.forEach((n, idx) => playPluck(n, now + idx * 0.012, sub === 3 ? 0.42 : 0.30, 0.034));
+    }
+
+    // Bouncy walking bass on 0, 3, 4, 7
+    if (sub === 0) playBass(bar.bass[0], now, 0.42);
+    else if (sub === 3) playBass(bar.bass[0] * 1.0, now, 0.22);
+    else if (sub === 4) playBass(bar.bass[1], now, 0.40);
+
+    // Cheerful sparkling melody
+    const mNote = bar.mel[sub];
+    if (mNote) playMelody(mNote, now + 0.005, 0.36, 0.052);
+
+    // Crisp sunny shaker & playful rimshot
+    playShaker(now, sub % 2 === 1);
+    if (sub === 2 || sub === 5) playWoodRim(now);
+
+    stepIdx++;
+  }
+
+  function start() {
+    if (userMuted) return;
+    if (!ensureCtx()) return;
+    enabled = true;
+    if (!playing) {
+      playing = true;
+      bgmGain.gain.cancelScheduledValues(ctx.currentTime);
+      bgmGain.gain.setValueAtTime(Math.max(0.0001, bgmGain.gain.value), ctx.currentTime);
+      bgmGain.gain.linearRampToValueAtTime(0.88, ctx.currentTime + 0.45);
+      tickBGM();
+      seqTimer = setInterval(tickBGM, 250); // ~120 BPM upbeat sunny cafe bounce!
+    }
+    updateBtn();
+  }
+
+  function stop() {
+    playing = false;
+    clearInterval(seqTimer); seqTimer = null;
+    if (ctx && bgmGain) {
+      bgmGain.gain.cancelScheduledValues(ctx.currentTime);
+      bgmGain.gain.setValueAtTime(bgmGain.gain.value, ctx.currentTime);
+      bgmGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+    }
+    updateBtn();
+  }
+
+  function toggle() {
+    if (enabled && playing) {
+      userMuted = true; enabled = false; stop();
+      showToast('已关闭背景音乐 🔇');
+    } else {
+      userMuted = false; enabled = true; start();
+      showToast('已开启欢快咖啡馆 BGM 🎵');
+    }
+  }
+
+  function sfxCupClink() {
+    if (!ctx || !enabled || !playing) return;
+    const nowMs = performance.now();
+    if (nowMs - lastClinkAt < 75) return;
+    lastClinkAt = nowMs;
+    const t0 = ctx.currentTime;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine';
+    const base = 420 + Math.random() * 260;
+    osc.frequency.setValueAtTime(base, t0);
+    osc.frequency.exponentialRampToValueAtTime(base * 0.65, t0 + 0.065);
+    g.gain.setValueAtTime(0.045, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t0); osc.stop(t0 + 0.08);
+  }
+
+  function sfxHop() {
+    if (!ctx || !enabled || !playing) return;
+    const t0 = ctx.currentTime;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(290, t0);
+    osc.frequency.exponentialRampToValueAtTime(640, t0 + 0.16);
+    g.gain.setValueAtTime(0.08, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.19);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t0); osc.stop(t0 + 0.21);
+  }
+
+  function sfxBubblePop() {
+    if (!ctx || !enabled || !playing) return;
+    const t0 = ctx.currentTime;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine';
+    const f = 520 + Math.random() * 340;
+    osc.frequency.setValueAtTime(f * 0.7, t0);
+    osc.frequency.exponentialRampToValueAtTime(f * 1.45, t0 + 0.09);
+    g.gain.setValueAtTime(0.09, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t0); osc.stop(t0 + 0.12);
+  }
+
+  function sfxSlideChime(slideIdx) {
+    if (!ctx || !enabled || !playing) return;
+    const t0 = ctx.currentTime;
+    const notesBySlide = [
+      [392.00, 523.25],
+      [440.00, 587.33, 659.25],
+      [523.25, 659.25, 783.99],
+      [349.23, 523.25],
+      [523.25, 659.25, 987.77],
+      [523.25, 659.25, 783.99, 1046.50]
+    ];
+    const seq = notesBySlide[slideIdx] || [523.25];
+    seq.forEach((f, idx) => {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, t0 + idx * 0.055);
+      g.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
+      g.gain.linearRampToValueAtTime(0.055, t0 + idx * 0.055 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.36);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(t0 + idx * 0.055); osc.stop(t0 + idx * 0.055 + 0.4);
+    });
+  }
+
+  return { start, toggle, sfxCupClink, sfxHop, sfxBubblePop, sfxSlideChime };
+})();
+
+document.getElementById('btnMusic').onclick = (e) => {
+  e.stopPropagation();
+  CafeAudio.toggle();
+};
+
+// Auto-unlock warm Cafe BGM on first user interaction anywhere (unless muted)
+document.addEventListener('pointerdown', (e) => {
+  if (!e.target.closest('#btnMusic')) CafeAudio.start();
+}, { once: true });
+
+// Smart Tap Navigation (never hijacks buttons or slide 2 bubbles!)
+phoneScreen.addEventListener('click', (e) => {
+  if (e.target.closest('button, .mini-pill-bar, .privacy-row, .zine-wrap, .icon-btn')) return;
+  CafeAudio.start();
+  const r = phoneScreen.getBoundingClientRect();
+  const lx = e.clientX - r.left, ly = e.clientY - r.top;
+
+  // On Slide 0, poking a cup wakes it up and jostles the pile!
+  if (currentSlide === 0) {
+    let hitCup = false;
+    for (const c of fallingCups) {
+      if (Math.hypot(lx - c.x, ly - c.y) < c.r + 14) {
+        c.sleeping = false;
+        c.vx += (c.x - lx) * 0.25 + (Math.random() - 0.5) * 6;
+        c.vy -= 9 + Math.random() * 4;
+        c.vrot += (Math.random() - 0.5) * 0.24;
+        c.jvx += 0.20; c.jvy -= 0.20;
+        hitCup = true;
+      }
+    }
+    if (hitCup) { CafeAudio.sfxCupClink(); return; }
+  }
+
+  // On Slide 2, clicking a bubble bounces it playfully instead of switching slides!
+  if (currentSlide === 2) {
+    for (const b of bigBubbles) {
+      if (Math.hypot(lx - b.x, ly - b.y) < b.r + 6) {
+        b.vx += (Math.random() - 0.5) * 14;
+        b.vy -= 9 + Math.random() * 5;
+        CafeAudio.sfxBubblePop();
+        return;
+      }
+    }
+  }
+  if (lx / r.width < 0.28) goTo(currentSlide - 1);
+  else goTo(currentSlide + 1);
+});
+
+document.querySelectorAll('#cupCountChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    totalRealCups = Number(btn.dataset.cups);
+    document.querySelectorAll('#cupCountChips .chip').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('numCups').textContent = totalRealCups;
+    goTo(0);
+  });
+});
+
+const COFFEE_COPY_SETS = [
+  { coverTitle: '今年借来的清醒，<br>一共这么多杯', coverSub: '从早八工位到深夜街角，每一口苦香都算数。', brandTitle: '14 个品牌里，<span style="color:var(--gold);">Manner</span> 最懂你', brandSub: '64 次下单占了三分之一，还偶遇了 5 家独立小店。', farSub: '离家最远的那口熟悉风味，落在东京街头。', farQuote: '“走得再远，手里那杯拿铁的香气依然熟悉。”', zTitle: '深烘续命大师 ☕', zQuote: '“别人靠早睡重启人生，我靠双份浓缩烘焙周一。”' },
+  { coverTitle: '2026 的血管里，<br>一半是热爱一半是美式', coverSub: '平均不到两天就有一杯咖啡，稳稳接住你的困意。', brandTitle: '打卡 14 家店，<span style="color:var(--gold);">Manner</span> 稳居工位 C 位', brandSub: '偶尔换换新鲜口味，但最累的时候还是回到老地方。', farSub: '跨越 2,890 公里，仍忘不了点一杯冰拿铁。', farQuote: '“陌生的城市，从第一口咖啡香开始变得亲切。”', zTitle: '早八冰美式战神 ⚡', zQuote: '“只要浓缩够浓，困意就追不上我。”' },
+  { coverTitle: '这一年的灵感，<br>都是咖啡豆替你磨出来的', coverSub: '186 次按下取餐码，186 次满血复活。', brandTitle: '14 种风味地图，<span style="color:var(--gold);">Manner</span> 是绝对主场', brandSub: '连锁店保底效率，5 家独立小店负责制造惊喜。', farSub: '飞越山海的这杯咖啡，替你记住了夏天的风。', farQuote: '“旅行会结束，但那天的咖啡香一直都在。”', zTitle: '城市咖啡探店官 🗺️', zQuote: '“世界很大，好喝的咖啡都在路上。”' },
+  { coverTitle: '今年你亲手堆起了，<br>一座小型咖啡杯山', coverSub: '每一杯背后，都是一个认真生活或埋头赶路的人。', brandTitle: '在 14 个品牌间游走，<span style="color:var(--gold);">Manner</span> 赢麻了', brandSub: '全年回购 64 次，咖啡师大概已经记住你的少冰去糖。', farSub: '离家最远的一次扫码取杯，在东京表参道。', farQuote: '“不管时区怎么变，下午三点的咖啡不能少。”', zTitle: '阿拉比卡荣誉股东 👑', zQuote: '“咖啡不苦，苦的是没喝到咖啡的早晨。”' },
+  { coverTitle: '365 天里的清醒时刻，<br>多亏了这 186 杯', coverSub: '苦味咽下去，精神提上来，这一年辛苦啦。', brandTitle: '14 家品牌轮番上阵，<span style="color:var(--gold);">Manner</span> 笑到最后', brandSub: '有熟门熟路的默契，也有拐角撞见小店的浪漫。', farSub: '这一杯跨越了 2,890 公里的距离。', farQuote: '“把异乡的午后，装进一只温热的纸杯里。”', zTitle: '咖啡因永动机 🔋', zQuote: '“续的不是杯，是成年人的体面和底气。”' },
+  { coverTitle: '如果把今年喝的咖啡排成队，<br>够绕工位好几圈', coverSub: '从冰美式到热拿铁，四季更替都在杯子里。', brandTitle: '偏爱 <span style="color:var(--gold);">Manner</span>，也不拒绝新风味', brandSub: '64 杯固定搭子 + 5 家宝藏小店，味蕾从不无聊。', farSub: '最远的一张咖啡小票，来自 2,890 公里外。', farQuote: '“每一座去过的城市，都有一杯专属风味。”', zTitle: '四季风味收藏家 🍂', zQuote: '“夏天靠冰美式降温，冬天靠热拿铁续暖。”' },
+  { coverTitle: '今年一共续了 186 次命，<br>每一次都刚刚好', coverSub: '早晨提神、午后解乏、周末放空，杯杯都有用处。', brandTitle: '14 个品牌大乱斗，<span style="color:var(--gold);">Manner</span> 断层第一', brandSub: '点一下下方气泡，看看今年谁最常陪在你手边。', farSub: '在 2,890 公里外的街角，喝到了今年最难忘的一杯。', farQuote: '“好喝的咖啡，是旅行最好的暂停键。”', zTitle: '工位清醒守护者 🛡️', zQuote: '“双份浓缩下肚，再难的方案都能搞定。”' },
+  { coverTitle: '2026 的香气记忆，<br>是从这 186 杯开始的', coverSub: '不靠鸡汤打气，靠一杯实打实的现磨咖啡。', brandTitle: '14 个品牌打卡完成，<span style="color:var(--gold);">Manner</span> 最合拍', brandSub: '嘴上说随便喝喝，身体却很诚实地回购了 64 次。', farSub: '哪怕飞出 2,890 公里，咖啡雷达依然在线。', farQuote: '“换了城市，没换的是握着咖啡的松弛感。”', zTitle: '现磨香气鉴赏家 ✨', zQuote: '“日子偶尔寡淡，加点焦糖和油脂就香了。”' },
+  { coverTitle: '今年你的桌面常驻嘉宾，<br>非咖啡莫属', coverSub: '早起迷糊时拉你一把，午后犯困时托你一程。', brandTitle: '14 家品牌里，<span style="color:var(--gold);">Manner</span> 成了你的老熟人', brandSub: '高性价比日常 + 偶尔精品特调，喝得明白又痛快。', farSub: '全年最远的一次咖啡打卡：东京表参道。', farQuote: '“远方很美，手里的咖啡很暖。”', zTitle: '少冰去糖纪律委员 🧊', zQuote: '“冰块撞击杯壁的声音，是今年最治愈的 BGM。”' },
+  { coverTitle: '把一年的奔波，<br>浓缩成了这 186 口回甘', coverSub: '辛苦奔波的日子里，幸好总有一杯热气腾腾的陪伴。', brandTitle: '尝遍 14 种风味，最爱还是 <span style="color:var(--gold);">Manner</span>', brandSub: '64 次选择是习惯，5 家独立店是给生活的彩蛋。', farSub: '2,890 公里外的那一口，为今年画上了浪漫注脚。', farQuote: '“愿明年依然有奔赴远方的自由，和慢慢喝咖啡的时间。”', zTitle: '生活回甘体验官 🌿', zQuote: '“先苦后甜，咖啡如此，2026 亦如此。”' }
+];
+let coffeeCopyIdx = 0;
+function applyCoffeeCopy(idx) {
+  coffeeCopyIdx = ((idx % COFFEE_COPY_SETS.length) + COFFEE_COPY_SETS.length) % COFFEE_COPY_SETS.length;
+  const s = COFFEE_COPY_SETS[coffeeCopyIdx];
+  document.getElementById('cCoverTitle').innerHTML = s.coverTitle;
+  document.getElementById('cCoverSub').textContent = s.coverSub;
+  document.getElementById('cBrandTitle').innerHTML = s.brandTitle;
+  document.getElementById('cBrandSub').textContent = s.brandSub;
+  document.getElementById('cFarSub').textContent = s.farSub;
+  document.getElementById('cFarQuote').textContent = s.farQuote;
+  document.getElementById('cZineTitle').textContent = s.zTitle;
+  document.getElementById('cZineQuote').textContent = s.zQuote;
+  document.getElementById('btnCoffeeCopy').textContent = `🎲 换一套文案（当前 ${coffeeCopyIdx + 1} / ${COFFEE_COPY_SETS.length}）`;
+}
+document.getElementById('btnCoffeeCopy').onclick = () => { applyCoffeeCopy(coffeeCopyIdx + 1); showToast(`已切换到第 ${coffeeCopyIdx + 1} 套随机文案 🎲`); };
+
+document.getElementById('btnStart').onclick = (e) => { e.stopPropagation(); goTo(1); };
+document.getElementById('btnRestart').onclick = (e) => { e.stopPropagation(); goTo(0); };
+
+document.querySelectorAll('#walkSwitch .mini-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    walkMode = btn.dataset.walk;
+    document.querySelectorAll('#walkSwitch .mini-btn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+});
+
+document.querySelectorAll('#crazySwitch .mini-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    crazyMode = btn.dataset.mode;
+    document.querySelectorAll('#crazySwitch .mini-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const d = CRAZY_INFO[crazyMode];
+    document.getElementById('crazyVal').textContent = d.val;
+    document.getElementById('crazyU').textContent = d.u;
+    document.getElementById('bpmReadout').textContent = d.bpm;
+    document.getElementById('crazyCopy').textContent = d.copy;
+  });
+});
+
+document.getElementById('privacyRow').onclick = (e) => {
+  e.stopPropagation();
+  privacyOn = !privacyOn;
+  document.getElementById('privacySw').classList.toggle('on', privacyOn);
+  document.getElementById('spendLine').style.display = privacyOn ? 'none' : 'flex';
+  showToast(privacyOn ? '已隐藏花费金额，纯晒手账小票' : '已显示年度咖啡花销 ¥4,286');
+};
+document.getElementById('btnShare').onclick = (e) => {
+  e.stopPropagation();
+  goTo(0);
+};
+
+// Touch swipe navigation for WeChat / iPhone Safari
+let touchStartX = 0, touchStartY = 0;
+phoneScreen.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }
+}, { passive: true });
+phoneScreen.addEventListener('touchend', (e) => {
+  if (!e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    CafeAudio.start();
+    if (dx < 0) goTo(currentSlide + 1);
+    else goTo(currentSlide - 1);
+  }
+}, { passive: true });
+
+let toastT = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2100);
+}
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') goTo(currentSlide + 1);
+  if (e.key === 'ArrowLeft') goTo(currentSlide - 1);
+});
+
+// Subtle tactile paper tilt on Slide 5
+const zinePaper = document.getElementById('zinePaper');
+zinePaper.addEventListener('mousemove', (e) => {
+  const r = zinePaper.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  zinePaper.style.transform = `rotate(-1.2deg) rotateX(${(0.5 - y) * 12}deg) rotateY(${(x - 0.5) * 14}deg) scale(1.02)`;
+});
+zinePaper.addEventListener('mouseleave', () => {
+  zinePaper.style.transform = 'rotate(-1.2deg)';
+});
+
+// =========================================================
+// Canvases Setup
+// =========================================================
+const fxCanvas = document.getElementById('fxCanvas');
+const fxCtx = fxCanvas.getContext('2d');
+const charCanvas = document.getElementById('charCanvas');
+const charCtx = charCanvas.getContext('2d');
+let FW = 358, FH = 778;
+
+function resizeAll() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = phoneScreen.getBoundingClientRect();
+  FW = rect.width; FH = rect.height;
+  [fxCanvas, charCanvas].forEach(c => {
+    c.width = Math.round(FW * dpr);
+    c.height = Math.round(FH * dpr);
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  });
+}
+window.addEventListener('resize', resizeAll);
+resizeAll();
+
+// =========================================================
+// Floating Coffee Beans (Background across scenes!)
+// =========================================================
+const coffeeBeans = Array.from({ length: 24 }, () => ({
+  x: Math.random() * 360,
+  y: Math.random() * 780,
+  r: 6 + Math.random() * 7,
+  rot: Math.random() * Math.PI * 2,
+  vrot: (Math.random() - 0.5) * 0.018,
+  vy: 0.25 + Math.random() * 0.45,
+  alpha: 0.16 + Math.random() * 0.22
+}));
+
+function drawCoffeeBean(ctx, x, y, r, rot, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  // Roasted bean body
+  ctx.fillStyle = '#5c341d';
+  ctx.beginPath(); ctx.ellipse(0, 0, r * 1.15, r * 0.78, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#9a623c'; ctx.lineWidth = 1; ctx.stroke();
+  // Characteristic S-curve center crease
+  ctx.strokeStyle = '#241108'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.85, 0);
+  ctx.bezierCurveTo(-r * 0.3, -r * 0.35, r * 0.3, r * 0.35, r * 0.85, 0);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// =========================================================
+// Slide 0: 8 Diverse Trendy Coffee Cup Shapes + Clean Settling + Sprite Sitting on Summit!
+// =========================================================
+const CUP_STYLES = [
+  { kind: 'iced-americano',  w: 48, h: 52 }, // 冰美式胖胖杯（通透黑咖 + 飘浮冰块）
+  { kind: 'fruit-sparkling', w: 40, h: 56 }, // 果咖气泡易拉罐（橙汁+浓缩分层 + 鲜橙片 + 气泡）
+  { kind: 'mocha-cream',     w: 44, h: 58 }, // 摩卡穹顶杯（可可奶咖 + 奶油顶 + 巧克力淋酱）
+  { kind: 'boba-milktea',    w: 46, h: 56 }, // 珍珠奶茶杯（琥珀奶茶 + 黑糖波波 + 粗吸管）
+  { kind: 'dirty-layered',   w: 40, h: 44 }, // Dirty 矮玻璃杯（纯白冰奶 + 浓缩挂壁下沉）
+  { kind: 'matcha-latte',    w: 48, h: 54 }, // 抹茶拿铁手提冰杯（翠绿抹茶 + 牛奶分层 + 提手）
+  { kind: 'ripple-hot',      w: 40, h: 56 }, // 立体波纹牛皮纸热饮杯（纯肌理无字 + 黑鸭嘴盖）
+  { kind: 'ceramic-latte',   w: 42, h: 42 }  // 复古斑点陶瓷马克杯（带耳朵把手 + 奶泡拉花）
+];
+
+let fallingCups = [];
+let cupSplashes = [];
+let pileSettledAt = -1;
+let summitTarget = { x: 180, y: 495 };
+let dodgeX = 180, dodgeVx = 2.4, dodgeEndX = 180;
+let ecgSpriteY = 490, ecgSpriteTilt = 0;
+
+function spawnCupSplash(x, y, col) {
+  for (let i = 0; i < 6; i++) {
+    const ang = -Math.PI * (0.12 + Math.random() * 0.76);
+    const spd = 1.5 + Math.random() * 3.0;
+    cupSplashes.push({
+      x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+      r: 1.5 + Math.random() * 2.0, color: col, life: 1.0
+    });
+  }
+}
+
+function initFallingCups() {
+  cupSplashes = [];
+  pileSettledAt = -1;
+  summitTarget = { x: FW * 0.5, y: 420 };
+  dodgeX = FW * 0.5;
+  dodgeVx = 2.6;
+  dodgeEndX = dodgeX;
+  fallingCups = [];
+
+  // Map real cup count -> visual cup count & proportional scale so 186 cups fills ~half the screen!
+  let visualCount, baseScale;
+  if (totalRealCups <= 36) {
+    visualCount = totalRealCups;        // 1:1 exact real cup count!
+    baseScale = 0.72;
+  } else if (totalRealCups <= 220) {
+    visualCount = Math.round(32 + (totalRealCups - 36) * 0.10); // 186 -> 47 cups, fills ~48% of screen!
+    baseScale = 0.68;
+  } else {
+    visualCount = 62;                   // 320+ -> dense tall mountain!
+    baseScale = 0.60;
+  }
+
+  // First 16 cups suspend briefly in mid-air then release together; remaining cascade in rapidly!
+  const suspendedN = Math.min(16, visualCount);
+  for (let i = 0; i < visualCount; i++) {
+    const st = CUP_STYLES[i % CUP_STYLES.length];
+    const scale = baseScale * (0.90 + (i % 3) * 0.08);
+    const isSuspended = i < suspendedN;
+    // Concentrate slightly toward center so it forms a genuine mountain silhouette (higher in the middle!)
+    const spread = isSuspended ? (FW - 84) : (FW - 110);
+    const bias = (i >= suspendedN) ? (Math.sin(i * 2.3) * 0.5 + 0.5) : ((i % 4) + 0.5) / 4;
+    const x = 42 + bias * spread + (Math.random() - 0.5) * 18;
+    const startY = isSuspended
+      ? (270 + Math.floor(i / 4) * 58 + (Math.random() - 0.5) * 18)
+      : (-45 - (i - suspendedN) * 8);
+
+    fallingCups.push({
+      style: st,
+      scale,
+      r: Math.max(st.w, st.h) * 0.43 * scale,
+      x,
+      y: startY,
+      baseY: startY,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: isSuspended ? 0 : 2.2,
+      rot: (Math.random() - 0.5) * 0.85,
+      vrot: (Math.random() - 0.5) * 0.07,
+      releaseAt: isSuspended ? (0.30 + (i % 4) * 0.025) : (0.42 + (i - suspendedN) * 0.018),
+      released: false,
+      sleeping: false,
+      supported: false,
+      jx: 0, jy: 0, jvx: 0, jvy: 0,
+      phase: Math.random() * Math.PI * 2,
+      cascade: !isSuspended
+    });
+  }
+}
+initFallingCups();
+
+function drawTrendyCup(ctx, c) {
+  const s = c.style;
+  const sc = c.scale || 1;
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.rotate(c.rot);
+  ctx.scale(sc * (1 + c.jx), sc * (1 + c.jy));
+
+  ctx.shadowColor = 'rgba(10, 5, 2, 0.36)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 4;
+  ctx.strokeStyle = '#24140b';
+  ctx.lineWidth = 1.7;
+
+  if (s.kind === 'iced-americano') {
+    // 1. 冰美式胖胖杯：通透琥珀黑咖 + 飘浮晶莹方冰 + 细黑吸管
+    ctx.strokeStyle = '#221c1a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(5, -20); ctx.lineTo(11, -38); ctx.stroke();
+    ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.7;
+
+    ctx.beginPath();
+    ctx.moveTo(-21, -14);
+    ctx.quadraticCurveTo(-24, 15, -14, 24);
+    ctx.lineTo(14, 24);
+    ctx.quadraticCurveTo(24, 15, 21, -14);
+    ctx.closePath();
+    const lg = ctx.createLinearGradient(0, -14, 0, 24);
+    lg.addColorStop(0, '#7a3f18'); lg.addColorStop(0.5, '#3d1b0a'); lg.addColorStop(1, '#1c0b04');
+    ctx.fillStyle = lg; ctx.fill(); ctx.stroke();
+
+    // Floating translucent ice cubes
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255, 240, 220, 0.42)';
+    ctx.strokeStyle = 'rgba(255, 250, 245, 0.65)'; ctx.lineWidth = 1;
+    for (const [ix, iy, ir] of [[-10, -7, -0.2], [2, -9, 0.18], [-3, 1, 0.1]]) {
+      ctx.save(); ctx.translate(ix, iy); ctx.rotate(ir);
+      ctx.beginPath(); ctx.roundRect(-4.5, -4.5, 9, 9, 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    // Flat clear lid
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(-22, -19, 44, 5.5, 2.5); ctx.fill(); ctx.stroke();
+
+  } else if (s.kind === 'fruit-sparkling') {
+    // 2. 果咖气泡（橙C美式易拉罐）：下层鲜橙汁 + 上层浓缩 + 鲜橙切片 + 升腾气泡 + 银拉环
+    const cg = ctx.createLinearGradient(0, -22, 0, 26);
+    cg.addColorStop(0, '#3e1a0b'); cg.addColorStop(0.38, '#964718');
+    cg.addColorStop(0.62, '#ff982e'); cg.addColorStop(1, '#ffc44d');
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.roundRect(-18, -22, 36, 48, 8); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Bright orange slice inside the cup!
+    ctx.save(); ctx.translate(4, 10); ctx.rotate(0.25);
+    ctx.fillStyle = '#ff7b1a'; ctx.beginPath(); ctx.arc(0, 0, 9.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffe29a'; ctx.beginPath(); ctx.arc(0, 0, 7.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ff8c24'; ctx.lineWidth = 1;
+    for (let a = 0; a < 6; a++) {
+      const ang = (a / 6) * Math.PI * 2;
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(ang)*7, Math.sin(ang)*7); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Sparkling soda fizzy bubbles!
+    ctx.fillStyle = 'rgba(255, 252, 235, 0.82)';
+    for (const [bx, by, br] of [[-9, 14, 2.2], [-6, 4, 1.6], [-11, -4, 2.0], [10, -2, 1.8], [0, -10, 1.5], [-4, -14, 2.1]]) {
+      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+    }
+    // Silver metallic pull-tab rim
+    ctx.fillStyle = '#dce1ea'; ctx.strokeStyle = '#484d59'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(-16, -26, 32, 6, 3); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(4, -29, 5, 2.4, -0.2, 0, Math.PI * 2); ctx.stroke();
+
+  } else if (s.kind === 'mocha-cream') {
+    // 3. 摩卡穹顶杯：可可奶咖渐变 + 蓬松奶油顶 + 巧克力淋酱 + 透明穹顶盖
+    ctx.strokeStyle = '#6b3822'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(4, -24); ctx.lineTo(10, -40); ctx.stroke();
+    ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.7;
+
+    // Clear dome lid
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.beginPath(); ctx.arc(0, -12, 19, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Swirled whipped cream mound inside dome
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fff9f0';
+    ctx.beginPath(); ctx.arc(0, -13, 14, Math.PI, 0); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -21, 8, Math.PI, 0); ctx.fill();
+    // Chocolate drizzle zigzag over cream!
+    ctx.strokeStyle = '#4a2110'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-10, -14); ctx.lineTo(-4, -20); ctx.lineTo(2, -14); ctx.lineTo(8, -19); ctx.stroke();
+
+    // Rich mocha cocoa body
+    ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.7;
+    const mg = ctx.createLinearGradient(0, -12, 0, 26);
+    mg.addColorStop(0, '#c28b62'); mg.addColorStop(0.55, '#6e3b22'); mg.addColorStop(1, '#36180c');
+    ctx.fillStyle = mg;
+    ctx.beginPath(); ctx.moveTo(-19, -12); ctx.lineTo(19, -12); ctx.lineTo(14, 26); ctx.lineTo(-14, 26); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+  } else if (s.kind === 'boba-milktea') {
+    // 4. 黑糖珍珠奶茶杯：温润奶茶 + 黑糖挂壁 + 底部一排Q弹珍珠 + 粗吸管
+    ctx.strokeStyle = '#2b1810'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(4, -20); ctx.lineTo(9, -37); ctx.stroke();
+    ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.7;
+
+    const tg = ctx.createLinearGradient(0, -16, 0, 26);
+    tg.addColorStop(0, '#f3d8b4'); tg.addColorStop(0.65, '#d8a66e'); tg.addColorStop(1, '#8c5328');
+    ctx.fillStyle = tg;
+    ctx.beginPath(); ctx.moveTo(-20, -16); ctx.lineTo(20, -16); ctx.lineTo(15, 26); ctx.lineTo(-15, 26); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    // Brown sugar tiger stripes
+    ctx.strokeStyle = 'rgba(92, 44, 14, 0.45)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(-15, 2); ctx.quadraticCurveTo(-5, 8, -12, 16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(14, -2); ctx.quadraticCurveTo(6, 6, 11, 14); ctx.stroke();
+    // Chewy boba pearls at bottom
+    ctx.fillStyle = '#211008';
+    for (const [bx, by] of [[-10,21],[-4,22],[2,21],[9,21],[-7,16],[0,17],[6,16]]) {
+      ctx.beginPath(); ctx.arc(bx, by, 2.8, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#fff8ee'; ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(-22, -21, 44, 5.5, 2.5); ctx.fill(); ctx.stroke();
+
+  } else if (s.kind === 'dirty-layered') {
+    // 5. Dirty 矮胖厚底玻璃杯：下层纯白冷牛奶 + 上层浓缩缓慢下沉分层
+    ctx.beginPath(); ctx.moveTo(-18, -18); ctx.lineTo(18, -18); ctx.lineTo(14, 20); ctx.lineTo(-14, 20); ctx.closePath();
+    const dg = ctx.createLinearGradient(0, -18, 0, 20);
+    dg.addColorStop(0, '#4a220e'); dg.addColorStop(0.28, '#94562a');
+    dg.addColorStop(0.52, '#f5ecdf'); dg.addColorStop(1, '#ffffff');
+    ctx.fillStyle = dg; ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    // Espresso dripping tendrils into cold milk
+    ctx.strokeStyle = 'rgba(110, 56, 22, 0.55)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-8, -8); ctx.quadraticCurveTo(-5, 2, -9, 9); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(5, -9); ctx.quadraticCurveTo(8, 0, 3, 7); ctx.stroke();
+    // Thick glass base
+    ctx.fillStyle = 'rgba(220, 232, 245, 0.55)';
+    ctx.fillRect(-13.5, 16, 27, 4);
+
+  } else if (s.kind === 'matcha-latte') {
+    // 6. 抹茶拿铁手提冰杯：翠绿抹茶 + 牛奶分层 + 拱形手提把 + 冰块
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#9dd49f'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, -16, 20, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+    ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.7;
+
+    const mt = ctx.createLinearGradient(0, -16, 0, 25);
+    mt.addColorStop(0, '#4a8c4e'); mt.addColorStop(0.42, '#78b874');
+    mt.addColorStop(0.65, '#f2f5eb'); mt.addColorStop(1, '#fffdf8');
+    ctx.fillStyle = mt;
+    ctx.beginPath(); ctx.moveTo(-21, -16); ctx.lineTo(21, -16); ctx.lineTo(16, 25); ctx.lineTo(-16, 25); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // Ice cubes
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.fillRect(-11, -10, 8, 8); ctx.fillRect(3, -8, 8, 8);
+    ctx.fillStyle = '#fffaf2'; ctx.beginPath(); ctx.roundRect(-23, -21, 46, 5.5, 2.5); ctx.fill(); ctx.stroke();
+
+  } else if (s.kind === 'ripple-hot') {
+    // 7. 立体波纹牛皮纸热饮杯（纯肌理无字 + 哑光黑鸭嘴热饮盖）
+    ctx.fillStyle = '#c88c55';
+    ctx.beginPath(); ctx.moveTo(-19, -20); ctx.lineTo(19, -20); ctx.lineTo(14, 26); ctx.lineTo(-14, 26); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(72, 38, 16, 0.36)'; ctx.lineWidth = 1.4;
+    for (let rx = -13; rx <= 13; rx += 4.4) {
+      ctx.beginPath(); ctx.moveTo(rx, -18); ctx.lineTo(rx * 0.76, 24); ctx.stroke();
+    }
+    ctx.fillStyle = '#262220'; ctx.strokeStyle = '#120e0c'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(-21, -26, 42, 7, 3); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-16, -30, 32, 4);
+
+  } else {
+    // 8. 复古斑点陶瓷马克杯（带耳朵把手 + 奶泡心形拉花）
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#efe6d8'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(19, 2, 10, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+    ctx.strokeStyle = '#24140b'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(19, 2, 12, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+
+    ctx.fillStyle = '#f4ece0';
+    ctx.beginPath(); ctx.roundRect(-19, -17, 38, 37, [4, 4, 12, 12]); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7c563a';
+    for (const [dx, dy] of [[-10,-7],[6,-9],[-4,4],[11,6],[-12,10],[3,13]]) {
+      ctx.beginPath(); ctx.arc(dx, dy, 1.3, 0, Math.PI * 2); ctx.fill();
+    }
+    // Latte art rim top
+    ctx.fillStyle = '#8a522c'; ctx.beginPath(); ctx.ellipse(0, -15, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff9f0'; ctx.beginPath(); ctx.ellipse(0, -15, 6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+// =========================================================
+// Slide 2: Giant Exaggerated Bouncy Brand Bubbles (70% Area!)
+// =========================================================
+const BIG_BRANDS = [
+  { name: 'Manner',   cups: 64, color: '#f3be7a' },
+  { name: '瑞幸咖啡', cups: 52, color: '#7ea8ff' },
+  { name: '星巴克',   cups: 31, color: '#58c992' },
+  { name: 'M Stand',  cups: 18, color: '#dfd0c2' },
+  { name: '独立小店', cups: 12, color: '#ff967d' },
+  { name: '%Arabica', cups: 9,  color: '#ffe5bd' }
+];
+let bigBubbles = [];
+function initBigBubbles() {
+  const maxC = 64;
+  bigBubbles = BIG_BRANDS.map((b, i) => ({
+    ...b,
+    r: 40 + (b.cups / maxC) * 44, // HUGE 46px to 84px radius!
+    x: 85 + (i % 2) * 185 + (Math.random() - 0.5) * 30,
+    y: 290 + Math.floor(i / 2) * 135,
+    vx: (Math.random() - 0.5) * 3.2,
+    vy: (Math.random() - 0.5) * 2.8
+  }));
+}
+initBigBubbles();
+
+// =========================================================
+// Natural Integrated Cashmere-Plush Sprite (ZERO Sticker Ring/Aura!)
+// Uses soft grounded ambient contact shadow + iPhone GPU-blurred cashmere fur so Little Black lives inside the scene!
+// =========================================================
+function drawPlushOval(ctx, rx, ry) {
+  const ink = '#120e1b';
+  ctx.save();
+  ctx.filter = 'blur(2.6px)';
+  ctx.strokeStyle = 'rgba(18, 14, 27, 0.92)'; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let i = 0; i < 52; i++) {
+    const a = (i/52)*Math.PI*2, j = Math.sin(i*3.7)*3.0 + Math.cos(i*7.3)*2.0;
+    const c = Math.cos(a), sn = Math.sin(a), wMod = 1 + 0.05*sn;
+    ctx.moveTo(c*(rx*wMod - 3), sn*(ry - 3));
+    ctx.lineTo(c*(rx*wMod + 7.5 + j), sn*(ry + 7.5 + j));
+  }
+  ctx.stroke();
+  ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(0, 0, rx*1.04, ry*1.03, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(0, 0, rx*0.98, ry*0.98, 0, 0, Math.PI*2); ctx.fill();
+}
+
+function drawGroundShadow(ctx, yOffset, rx) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(12, 6, 3, 0.42)';
+  ctx.beginPath(); ctx.ellipse(0, yOffset, rx, rx * 0.18, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawLimb(ctx, x0, y0, cx, cy, x1, y1, w = 6.5, fw = 10, fh = 6) {
+  ctx.strokeStyle = '#120e1b'; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+  ctx.fillStyle = '#120e1b';
+  ctx.beginPath(); ctx.ellipse(x1, y1 + 1, fw, fh, 0, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawHand(ctx, x0, y0, cx, cy, x1, y1, ang, style, overBody) {
+  const fillCol = overBody ? '#231d32' : '#120e1b';
+  const rimCol = overBody ? 'rgba(235, 224, 212, 0.42)' : 'rgba(18, 14, 27, 0)';
+  ctx.save();
+  if (overBody) {
+    ctx.strokeStyle = rimCol; ctx.lineWidth = 7.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+  }
+  ctx.strokeStyle = fillCol; ctx.lineWidth = 5.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+
+  ctx.translate(x1, y1); ctx.rotate(ang);
+  ctx.fillStyle = fillCol; ctx.strokeStyle = rimCol; ctx.lineWidth = overBody ? 1.25 : 0; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (style === 'open') {
+    ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI*2); ctx.fill();
+    for (const [a, l] of [[-0.9, 8.2], [-0.3, 9.5], [0.3, 9.5], [0.9, 8.2]]) {
+      ctx.strokeStyle = fillCol; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a)*2.5, Math.sin(a)*2.5); ctx.lineTo(Math.cos(a)*l, Math.sin(a)*l); ctx.stroke();
+    }
+  } else if (style === 'palm4') {
+    ctx.beginPath();
+    ctx.moveTo(-6,5); ctx.quadraticCurveTo(-7,-1,-5.5,-7);
+    ctx.quadraticCurveTo(-3.8,-9.5,-2,-8); ctx.quadraticCurveTo(-0.4,-10.6,1.2,-8.4);
+    ctx.quadraticCurveTo(2.8,-10.2,4.4,-7.6); ctx.quadraticCurveTo(6.4,-8.2,6.2,-3);
+    ctx.quadraticCurveTo(6.8,2.5,4.8,5.2); ctx.quadraticCurveTo(0,7.2,-6,5); ctx.closePath();
+    ctx.fill(); if (overBody) ctx.stroke();
+    if (overBody) {
+      ctx.strokeStyle = rimCol; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(-2,-7.8); ctx.lineTo(-1.8,-2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(1.2,-8.2); ctx.lineTo(1,-2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(4.2,-7.2); ctx.lineTo(3.8,-2); ctx.stroke();
+    }
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(-4.5,-3.5); ctx.quadraticCurveTo(1,-6.2,5.5,-3.5);
+    ctx.quadraticCurveTo(7,0,5.2,3.8); ctx.quadraticCurveTo(0,5.8,-4.8,3.5); ctx.closePath();
+    ctx.fill(); if (overBody) ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawApprovedCoffeeSprite(ctx, x, y, scale, mood, t, squashX = 1, squashY = 1, flyAngle = 0, hideShadow = false) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale * squashX, scale * squashY);
+  const ink = '#120e1b';
+
+  if (mood === 'brave-fly') {
+    // 3/4 SIDE-PROFILE FLYING LITTLE BLACK — preserves exact iconic upright cashmere-plush proportions & BOTH eyes!
+    ctx.rotate(flyAngle);
+    const wave = Math.sin(t * 11) * 7;
+
+    // 1. Streaming muted brick-crimson wool cape fluttering back behind shoulder (below face!)
+    const cg = ctx.createLinearGradient(-18, 12, -104, 34);
+    cg.addColorStop(0, '#a3312b'); cg.addColorStop(0.65, '#82221e'); cg.addColorStop(1, '#581311');
+    ctx.fillStyle = cg; ctx.strokeStyle = '#420d0b'; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-18, 12);
+    ctx.bezierCurveTo(-48, 2 + wave * 0.35, -78, 14 + wave * 0.8, -104, 4 + wave);
+    ctx.quadraticCurveTo(-94, 26 + wave * 0.6, -82, 38 + wave * 0.4);
+    ctx.quadraticCurveTo(-52, 30 + wave * 0.25, -22, 28);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // 2. Two legs trailing gracefully back-down as he glides forward
+    const kick = Math.sin(t * 9) * 5;
+    drawLimb(ctx, -20, 40, -38, 54, -56, 62 + kick, 6.2, 9.5, 5.5);
+    drawLimb(ctx,   0, 44, -18, 60, -34, 70 - kick, 6.2, 9.5, 5.5);
+
+    // 3. Far-side heroic forward arm reaching ahead along flight path!
+    drawHand(ctx, 32, -2, 52, -10, 66, -14, -0.35, 'fist', false);
+
+    // 4. Authentic upright cashmere plush body (rx=44, ry=50 — NEVER squashed/deformed!)
+    drawPlushOval(ctx, 44, 50);
+
+    // 5. Draped brick-crimson wool collar sits cleanly at his NECK/CHEST (y=19..33), well BELOW eyes & smile!
+    ctx.fillStyle = '#9c2d27'; ctx.strokeStyle = '#420d0b'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-32, 17);
+    ctx.quadraticCurveTo(4, 28, 34, 19);
+    ctx.quadraticCurveTo(34, 27, 24, 30);
+    ctx.quadraticCurveTo(0, 37, -30, 28);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // 6. Near-side arm bent confidently at side/hip
+    drawHand(ctx, -22, 16, -40, 26, -26, 36, 0.2, 'fist', true);
+
+    // 7. Authentic 3/4 side-profile face: BOTH glossy eyes looking forward-right + separated brave brows + smile!
+    // Left (nearer) eye slightly wider, Right (farther) eye slightly narrower for authentic 3/4 perspective
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.ellipse(4, -12, 11.2, 12.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(27, -12, 8.8, 11.4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.beginPath(); ctx.arc(8.5, -12, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(30.2, -12, 3.9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(7, -14.5, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(29, -14.5, 1.4, 0, Math.PI * 2); ctx.fill();
+
+    // Separated brave eyebrows (strictly separated!)
+    ctx.strokeStyle = '#fff5e6'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-6, -27); ctx.lineTo(11, -21); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(21, -21); ctx.lineTo(35, -26); ctx.stroke();
+    // Confident 3/4 smile
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(9, 10); ctx.quadraticCurveTo(19, 15, 27, 8); ctx.stroke();
+
+    // Subtle breeze streaks behind cape
+    ctx.strokeStyle = 'rgba(255, 232, 194, 0.34)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-78, -28); ctx.lineTo(-114, -28); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-70,  36); ctx.lineTo(-104,  36); ctx.stroke();
+
+    ctx.restore();
+    return;
+  }
+
+  if (mood === 'hopeful') {
+    drawGroundShadow(ctx, 78, 42);
+    ctx.translate(0, -Math.abs(Math.sin(t * 4.5)) * 4);
+    drawLimb(ctx, -16, 46, -16, 62, -18, 74); drawLimb(ctx, 16, 46, 16, 62, 18, 74);
+    drawPlushOval(ctx, 46, 50);
+    for (const [ex, ey] of [[-13, -12], [13, -13]]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 12, 12.8, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex + 2.5, ey - 1.5, 4.8, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + 0.8, ey - 4, 1.8, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.strokeStyle = '#fff5e6'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-6, 3); ctx.quadraticCurveTo(0, 8, 6, 3); ctx.stroke();
+    drawHand(ctx, -38, 24, -24, 34, -7, 20, 0.25, 'palm4', true);
+    drawHand(ctx,  38, 24,  24, 34,  7, 20, -0.25, 'palm4', true);
+  } else if (mood === 'smug-sit') {
+    const kL = Math.sin(t * 3.4) * 14, kR = Math.sin(t * 3.4 + 1.6) * 14;
+    drawLimb(ctx, -16, 44, -24, 62, -26 + kL*0.4, 72);
+    drawLimb(ctx,  16, 44,  24, 62,  26 + kR*0.4, 72);
+    drawPlushOval(ctx, 46, 50);
+    drawHand(ctx, -42, 6, -68, 22, -38, 30, 0.15, 'fist', true);
+    drawHand(ctx,  42, 6,  68, 22,  38, 30, Math.PI - 0.15, 'fist', true);
+    ctx.save(); ctx.translate(0, -66 - Math.sin(t*4)*2.5); ctx.rotate(-0.04);
+    ctx.fillStyle = '#f2c74e'; ctx.strokeStyle = '#5c4014'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-15,8); ctx.quadraticCurveTo(-18,-2,-17,-10); ctx.quadraticCurveTo(-9,-2,-6,-2);
+    ctx.quadraticCurveTo(-3,-10,0,-14); ctx.quadraticCurveTo(3,-10,6,-2); ctx.quadraticCurveTo(9,-2,17,-10);
+    ctx.quadraticCurveTo(18,-2,15,8); ctx.quadraticCurveTo(0,11,-15,8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    for (const [px,py] of [[-17,-11],[0,-15],[17,-11]]) { ctx.beginPath(); ctx.arc(px,py,2.2,0,Math.PI*2); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+    for (const ex of [-14, 14]) {
+      ctx.save(); ctx.beginPath(); ctx.roundRect(ex - 11.5, -12, 23, 13, [2,2,9,9]); ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex + 5, -5.5, 4.2, 0, Math.PI*2); ctx.fill(); ctx.restore();
+    }
+    ctx.strokeStyle = '#fff5e0'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-25, -19); ctx.lineTo(-7, -13); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo( 25, -19); ctx.lineTo( 7, -13); ctx.stroke();
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-10, 10); ctx.quadraticCurveTo(0, 17, 11, 9); ctx.stroke();
+  } else if (mood === 'scared') {
+    drawGroundShadow(ctx, 78, 42);
+    ctx.translate(Math.sin(t * 28) * 2.4, 0);
+    drawLimb(ctx, -14, 48, -10, 64, -6, 74); drawLimb(ctx, 18, 48, 28, 62, 38, 72);
+    drawPlushOval(ctx, 44, 52);
+    for (const ex of [-13, 14]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -14, 12.5, 14, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex + 1.5, -14, 3.6, 0, Math.PI*2); ctx.fill();
+    }
+    drawHand(ctx, -36, 24, -26, 28, -10, 12, 0.22, 'palm4', true);
+    drawHand(ctx,  36, 24,  26, 28,  10, 12, -0.22, 'palm4', true);
+  } else if (mood === 'happy') {
+    drawGroundShadow(ctx, 78, 42);
+    ctx.translate(0, -Math.abs(Math.sin(t * 4.6)) * 12);
+    drawLimb(ctx, -18, 44, -30, 58, -38, 68); drawLimb(ctx, 18, 44, 30, 58, 38, 68);
+    drawHand(ctx, -40, -4, -60, -20, -74, -32, -2.45, 'open', false);
+    drawHand(ctx,  40, -4,  60, -20,  74, -32, -0.68, 'open', false);
+    drawPlushOval(ctx, 46, 48);
+    for (const ex of [-14, 14]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -10, 12, 13, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex, -9.5, 5.6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex - 2, -12, 2.2, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = '#e57468'; ctx.strokeStyle = '#fff7ee'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(-11, 9); ctx.lineTo(11, 9); ctx.quadraticCurveTo(9, 22, 0, 22); ctx.quadraticCurveTo(-9, 22, -11, 9); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  } else if (mood === 'happy-sit') {
+    // Joyful sitting Little Black perched right on the edge of the paper, legs dangling & kicking playfully in front!
+    const kL = Math.sin(t * 4.4) * 18, kR = Math.sin(t * 4.4 + Math.PI) * 18;
+    const sway = Math.sin(t * 2.2) * 0.045;
+    ctx.rotate(sway);
+    // Soft shadow right where his bottom sits on the paper rim
+    ctx.save();
+    ctx.fillStyle = 'rgba(42, 22, 10, 0.24)';
+    ctx.beginPath(); ctx.ellipse(0, 48, 38, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // Raised happy arms
+    drawHand(ctx, -38, 4, -56, -12, -68, -22 + Math.sin(t * 4.4) * 4, -2.4, 'open', false);
+    drawHand(ctx,  38, 4,  56, -12,  68, -22 - Math.sin(t * 4.4) * 4, -0.74, 'open', false);
+    drawPlushOval(ctx, 45, 47);
+    // Cute kicking legs hanging clearly OVER the front edge of the receipt paper!
+    drawLimb(ctx, -16, 40, -18 + kL * 0.25, 62, -20 + kL * 0.65, 84 - Math.abs(kL) * 0.25, 6.8, 10.5, 6);
+    drawLimb(ctx,  16, 40,  18 + kR * 0.25, 62,  20 + kR * 0.65, 84 - Math.abs(kR) * 0.25, 6.8, 10.5, 6);
+    for (const ex of [-14, 14]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -10, 12, 13, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex, -9.5, 5.6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex - 2, -12, 2.2, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = '#e57468'; ctx.strokeStyle = '#fff7ee'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(-11, 9); ctx.lineTo(11, 9); ctx.quadraticCurveTo(9, 22, 0, 22); ctx.quadraticCurveTo(-9, 22, -11, 9); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  } else if (mood === 'relaxed') {
+    if (flyAngle) ctx.rotate(flyAngle);
+    drawGroundShadow(ctx, 25, 58);
+    const br = Math.sin(t * 2.2) * 0.03;
+    ctx.scale(1 + br, 1 - br);
+    drawLimb(ctx, 44, 16, 66, 16, 78, 20, 6.5, 10, 5);
+    drawLimb(ctx, 38, 22, 60, 26, 74, 29, 6.5, 10, 5);
+    drawHand(ctx, -50, 18, -68, 23, -78, 25, Math.PI, 'fist', false);
+    drawPlushOval(ctx, 64, 34);
+    drawHand(ctx, -2, 16, 16, 25, 28, 25, 0, 'fist', false);
+    ctx.strokeStyle = '#fff9f0'; ctx.lineCap = 'round'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(-36, -6); ctx.quadraticCurveTo(-29, -10, -22, -6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-12, -6); ctx.quadraticCurveTo( -5, -10,   2, -6); ctx.stroke();
+    ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-23, 5); ctx.quadraticCurveTo(-17, 9, -11, 5); ctx.stroke();
+  } else if (mood === 'anxious') {
+    if (flyAngle) ctx.rotate(flyAngle);
+    if (!hideShadow) drawGroundShadow(ctx, 78, 42);
+    const step = Math.sin(t * 14) * 14;
+    ctx.translate(Math.sin(t*20)*2, Math.cos(t*16)*1.5);
+    drawLimb(ctx, -18, 44, -24, 62, -28 + step, 74); drawLimb(ctx, 18, 44, 24, 62, 28 - step, 74);
+    drawPlushOval(ctx, 44, 50);
+    drawHand(ctx, -38, 14, -44, 28, -20, 24, 0.2, 'fist', true);
+    drawHand(ctx,  38, 14,  44, 28,  20, 24, Math.PI - 0.2, 'fist', true);
+    for (const [ex, dir] of [[-15, -1], [15, 1]]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -6, 11.5, 12.5, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex + dir*2, -4, 4.6, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.strokeStyle = '#dfd2ff'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-25, -20); ctx.lineTo(-9, -27); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo( 25, -20); ctx.lineTo( 9, -27); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 15, 8, Math.PI*1.15, Math.PI*1.85); ctx.stroke();
+  } else if (mood === 'nervous') {
+    if (flyAngle) ctx.rotate(flyAngle);
+    if (!hideShadow) drawGroundShadow(ctx, 78, 42);
+    ctx.translate(Math.sin(t * 30) * 2.2, 0);
+    drawLimb(ctx, -15, 50, -15, 64, -17, 74); drawLimb(ctx, 15, 50, 15, 64, 17, 74);
+    drawPlushOval(ctx, 42, 56);
+    for (const ex of [-13, 13]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -16, 11.5, 13, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex, -16, 4.0, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.strokeStyle = '#fff5ee'; ctx.lineWidth = 2.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(-16, 4); ctx.lineTo(-10, -1); ctx.lineTo(-4, 4); ctx.lineTo(2, -1); ctx.lineTo(8, 4); ctx.lineTo(14, 0); ctx.stroke();
+    drawHand(ctx, -34, 24, -26, 34, -10, 24, 0.15, 'fist', true);
+    drawHand(ctx,  34, 24,  26, 34,  10, 24, Math.PI - 0.15, 'fist', true);
+  } else if (mood === 'bored') {
+    if (flyAngle) ctx.rotate(flyAngle);
+    if (!hideShadow) drawGroundShadow(ctx, 64, 60);
+    drawLimb(ctx, -30, 32, -54, 34, -72, 52); drawLimb(ctx, -16, 42, -38, 52, -50, 58);
+    ctx.save(); ctx.rotate(0.14);
+    drawPlushOval(ctx, 46, 52);
+    for (const ex of [-15, 15]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -6, 12, 9, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(ex - 2, -4, 4.2, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink; ctx.fillRect(ex - 13, -17, 26, 11);
+      ctx.strokeStyle = '#d4cef0'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(ex - 10, -6); ctx.lineTo(ex + 10, -6); ctx.stroke();
+    }
+    ctx.strokeStyle = '#d4cef0'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-24, -19); ctx.lineTo(-8, -19); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(  8, -19); ctx.lineTo(24, -19); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 18, 11, Math.PI*1.2, Math.PI*1.8); ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(235,224,212,0.40)'; ctx.lineWidth = 7.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(28, 28); ctx.lineTo(50, 54); ctx.stroke();
+    ctx.strokeStyle = '#231d32'; ctx.lineWidth = 5.2;
+    ctx.beginPath(); ctx.moveTo(28, 28); ctx.lineTo(50, 54); ctx.stroke();
+    drawHand(ctx, 50, 54, 48, 30, 32, 8, -0.25, 'palm4', true);
+  }
+  ctx.restore();
+}
+
+// =========================================================
+// Main 60fps Render Loop (Back FX + Front Sprite Guide + Silky Page Transitions!)
+// =========================================================
+let navDir = 1;
+let transType = 'bean-burst';
+let transBubbles = [];
+let transClouds = [];
+let curBg = {
+  t: [53, 31, 20], m: [82, 48, 30], b: [41, 22, 13]
+};
+
+function initBespokeTransition(toIdx) {
+  if (toIdx === 1) {
+    transType = 'liquid-wave';
+  } else if (toIdx === 2) {
+    transType = 'bubble-surge';
+    transBubbles = Array.from({ length: 28 }, () => ({
+      x: 16 + Math.random() * (FW - 32),
+      y: FH + 20 + Math.random() * 240,
+      r: 10 + Math.random() * 28,
+      vy: 14 + Math.random() * 14,
+      wob: Math.random() * Math.PI * 2,
+      col: ['#f3be7a', '#ffe5bd', '#7ea8ff', '#58c992', '#ff967d'][Math.floor(Math.random() * 5)]
+    }));
+  } else if (toIdx === 3) {
+    transType = 'none';
+  } else if (toIdx === 4) {
+    transType = 'cloud-fly';
+    transClouds = Array.from({ length: 8 }, (_, i) => ({
+      x: FW + 60 + i * 55 + Math.random() * 40,
+      y: 120 + (i % 4) * 155 + (Math.random() - 0.5) * 40,
+      r: 46 + Math.random() * 44,
+      spd: 22 + Math.random() * 14
+    }));
+  } else if (toIdx === 5) {
+    transType = 'receipt-print';
+  } else {
+    transType = 'bean-burst';
+  }
+}
+
+function goTo(idx) {
+  const next = Math.max(0, Math.min(slides.length - 1, idx));
+  navDir = next >= currentSlide ? 1 : -1;
+  currentSlide = next;
+  slideEnteredAt = performance.now();
+  slides.forEach((s, i) => {
+    s.classList.remove('active', 'exit-left', 'exit-right');
+    if (i === currentSlide) s.classList.add('active');
+    else if (i < currentSlide) s.classList.add('exit-left');
+    else s.classList.add('exit-right');
+  });
+  Array.from(progRow.children).forEach((seg, i) => {
+    seg.classList.toggle('done', i < currentSlide);
+    seg.classList.toggle('active', i === currentSlide);
+  });
+  Array.from(slideChips.children).forEach((c, i) => c.classList.toggle('active', i === currentSlide));
+  if (currentSlide === 0) initFallingCups();
+  if (currentSlide === 2) initBigBubbles();
+  initBespokeTransition(currentSlide);
+  CafeAudio.sfxSlideChime(currentSlide);
+}
+
+function render(now) {
+  const t = now / 1000;
+  const elapsed = (now - slideEnteredAt) / 1000;
+
+  // 1. Smoothly Morphing Warm Roasted Cafe Background (zero 0ms color jump between slides!)
+  const targetBg = currentSlide === 2
+    ? { t: [74, 45, 27], m: [105, 64, 40], b: [50, 28, 16] }
+    : (currentSlide === 3
+      ? { t: [54, 26, 20], m: [82, 38, 28], b: [41, 18, 13] }
+      : { t: [53, 31, 20], m: [82, 48, 30], b: [41, 22, 13] });
+  for (const k of ['t', 'm', 'b']) {
+    for (let c = 0; c < 3; c++) curBg[k][c] += (targetBg[k][c] - curBg[k][c]) * 0.085;
+  }
+  const rgb = (a) => `rgb(${Math.round(a[0])},${Math.round(a[1])},${Math.round(a[2])})`;
+  const bg = fxCtx.createLinearGradient(0, 0, 0, FH);
+  bg.addColorStop(0, rgb(curBg.t)); bg.addColorStop(0.52, rgb(curBg.m)); bg.addColorStop(1, rgb(curBg.b));
+  fxCtx.fillStyle = bg; fxCtx.fillRect(0, 0, FW, FH);
+
+  // Warm diagonal cafe sunlight beam dedicated to Slide 2 (strolling across 14 coffee brands!)
+  if (currentSlide === 2) {
+    fxCtx.save();
+    const sunG = fxCtx.createLinearGradient(FW, 0, FW * 0.15, FH * 0.65);
+    sunG.addColorStop(0, 'rgba(255, 226, 156, 0.32)');
+    sunG.addColorStop(0.55, 'rgba(255, 210, 130, 0.08)');
+    sunG.addColorStop(1, 'rgba(255, 210, 130, 0)');
+    fxCtx.fillStyle = sunG;
+    fxCtx.beginPath();
+    fxCtx.moveTo(FW, 0); fxCtx.lineTo(FW * 0.52, 0); fxCtx.lineTo(0, FH * 0.60); fxCtx.lineTo(FW * 0.62, FH * 0.80);
+    fxCtx.closePath(); fxCtx.fill();
+    fxCtx.restore();
+  }
+
+  // 2. Floating Roasted Coffee Beans in background
+  for (const b of coffeeBeans) {
+    b.y += b.vy; b.rot += b.vrot;
+    if (b.y > FH + 20) { b.y = -20; b.x = Math.random() * FW; }
+    drawCoffeeBean(fxCtx, b.x, b.y, b.r, b.rot, currentSlide === 5 ? b.alpha * 0.45 : b.alpha);
+  }
+
+  charCtx.clearRect(0, 0, FW, FH);
+
+  // Silky directional canvas stage entrance (0..0.44s glide + soft scale + alpha ease!)
+  const trRaw = Math.min(1, elapsed / 0.44);
+  const trEase = 1 - Math.pow(1 - trRaw, 3);
+  const stageDX = navDir * (1 - trEase) * 30;
+  const stageScale = 0.965 + 0.035 * trEase;
+  const stageAlpha = Math.min(1, trEase * 1.18);
+
+  fxCtx.save();
+  fxCtx.globalAlpha = stageAlpha;
+  fxCtx.translate(FW * 0.5 + stageDX, FH * 0.5);
+  fxCtx.scale(stageScale, stageScale);
+  fxCtx.translate(-FW * 0.5, -FH * 0.5);
+
+  charCtx.save();
+  charCtx.globalAlpha = stageAlpha;
+  charCtx.translate(FW * 0.5 + stageDX * 1.15, FH * 0.5);
+  charCtx.scale(stageScale, stageScale);
+  charCtx.translate(-FW * 0.5, -FH * 0.5);
+
+  // =======================================================
+  // SLIDE 0: Real 2D Pile-Up -> Grounded Rest (ZERO Floating Cups!) -> Sprite Sits on Summit!
+  // =======================================================
+  if (currentSlide === 0) {
+    const floorY = 678;
+    const leftWall = 18, rightWall = FW - 18;
+    const settlingPhase = elapsed > 1.65;
+    const substeps = 4;
+
+    for (const c of fallingCups) {
+      if (!c.sleeping) c.supported = false;
+    }
+
+    for (let step = 0; step < substeps; step++) {
+      for (const c of fallingCups) {
+        if (elapsed < c.releaseAt) {
+          if (!c.cascade && step === 0) {
+            c.y = c.baseY + Math.sin(t * 3.0 + c.phase) * 4.5;
+          }
+          continue;
+        }
+        c.released = true;
+        if (c.sleeping) continue;
+
+        c.vy += 0.62 / substeps;
+        c.x += c.vx / substeps;
+        c.y += c.vy / substeps;
+        c.rot += c.vrot / substeps;
+
+        const linDamp = settlingPhase ? 0.94 : 0.992;
+        const rotDamp = settlingPhase ? 0.84 : 0.96;
+        c.vx *= Math.pow(linDamp, 1 / substeps);
+        c.vrot *= Math.pow(rotDamp, 1 / substeps);
+
+        if (c.y + c.r >= floorY) {
+          c.y = floorY - c.r;
+          c.supported = true;
+          if (Math.abs(c.vy) > 2.4) {
+            const imp = Math.min(0.24, Math.abs(c.vy) * 0.02);
+            c.jvx += imp; c.jvy -= imp;
+            if (Math.abs(c.vy) > 5.5) { spawnCupSplash(c.x, floorY - 4, '#f2be7a'); CafeAudio.sfxCupClink(); }
+          }
+          c.vy = Math.abs(c.vy) < 1.3 ? 0 : -c.vy * 0.28;
+          c.vx *= 0.78;
+          c.vrot *= 0.70;
+        }
+        if (c.x - c.r < leftWall)  { c.x = leftWall + c.r;  c.vx = Math.abs(c.vx) * 0.45; c.vrot *= 0.6; }
+        if (c.x + c.r > rightWall) { c.x = rightWall - c.r; c.vx = -Math.abs(c.vx) * 0.45; c.vrot *= 0.6; }
+      }
+
+      // Pairwise Cup-to-Cup collision & clean stacking (propagates ground support upward!)
+      for (let i = 0; i < fallingCups.length; i++) {
+        const a = fallingCups[i];
+        if (!a.released) continue;
+        for (let j = i + 1; j < fallingCups.length; j++) {
+          const b = fallingCups[j];
+          if (!b.released) continue;
+          if (a.sleeping && b.sleeping) continue;
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.001;
+          const minD = (a.r + b.r) * 0.90;
+          if (dist < minD) {
+            const ov = (minD - dist) * 0.5;
+            const nx = dx / dist, ny = dy / dist;
+            if (!a.sleeping) { a.x -= nx * ov; a.y -= ny * ov; }
+            if (!b.sleeping) { b.x += nx * ov; b.y += ny * ov; }
+
+            // Mark the upper cup as physically supported by the lower cup!
+            if (a.y < b.y - 2) a.supported = true;
+            else if (b.y < a.y - 2) b.supported = true;
+
+            const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+            const vn = rvx * nx + rvy * ny;
+            if (vn < 0) {
+              const jImp = -(1 + 0.25) * vn * 0.5;
+              if (!a.sleeping) { a.vx -= jImp * nx; a.vy -= jImp * ny; }
+              if (!b.sleeping) { b.vx += jImp * nx; b.vy += jImp * ny; }
+              if (!settlingPhase) {
+                const tx = -ny, ty = nx;
+                const vt = rvx * tx + rvy * ty;
+                a.vrot -= vt * 0.003;
+                b.vrot += vt * 0.003;
+              }
+              if (Math.abs(vn) > 2.4) {
+                const jig = Math.min(0.20, Math.abs(vn) * 0.018);
+                a.jvx += jig; a.jvy -= jig;
+                b.jvx += jig; b.jvy -= jig;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // ONLY sleep cups that are physically SUPPORTED on the floor or another cup — NEVER in mid-air!
+    let allReleased = true;
+    let movingCount = 0;
+    for (const c of fallingCups) {
+      if (!c.released) allReleased = false;
+      c.jvx += -c.jx * 0.26; c.jvy += -c.jy * 0.26;
+      c.jvx *= 0.76; c.jvy *= 0.76;
+      c.jx += c.jvx; c.jy += c.jvy;
+      if (Math.abs(c.jx) < 0.002 && Math.abs(c.jvx) < 0.002) { c.jx = 0; c.jy = 0; }
+
+      if (c.released && !c.sleeping) {
+        const speed = Math.hypot(c.vx, c.vy);
+        if (c.supported && ((settlingPhase && speed < 0.50 && Math.abs(c.vrot) < 0.03) || (elapsed - c.releaseAt) > 1.85)) {
+          c.vx = 0; c.vy = 0; c.vrot = 0; c.sleeping = true;
+        } else {
+          movingCount++;
+        }
+      }
+    }
+
+    // Draw the settled cup mountain first
+    for (const c of fallingCups) {
+      if (!c.cascade || elapsed >= c.releaseAt) drawTrendyCup(charCtx, c);
+    }
+
+    // Once all cups are down & settled (~2.15s), find the TRUE highest cup peak and hop Sprite right onto it!
+    if (pileSettledAt < 0 && allReleased && (movingCount === 0 || elapsed > 2.35)) {
+      pileSettledAt = elapsed;
+      dodgeEndX = dodgeX;
+      CafeAudio.sfxHop();
+      let best = fallingCups[0];
+      for (const c of fallingCups) {
+        if (c.x > 64 && c.x < FW - 64 && (c.y - c.r) < (best.y - best.r)) best = c;
+      }
+      // Keep summit cleanly below top text zone (y >= 340) so Little Black & crown NEVER overlap text!
+      summitTarget = { x: best.x, y: Math.max(345, best.y - best.r - 28) };
+    }
+
+    if (pileSettledAt < 0) {
+      // While cups rain down, Little Black actively darts & dodges left-right underneath the falling cups!
+      let dodgeForce = 0;
+      for (const c of fallingCups) {
+        if (!c.released || c.sleeping) continue;
+        if (c.y > 220 && c.y < 640) {
+          const dx = dodgeX - c.x;
+          if (Math.abs(dx) < 64) {
+            dodgeForce += (dx >= 0 ? 1 : -1) * (1 - Math.abs(dx) / 64) * 1.15;
+          }
+        }
+      }
+      // Gentle playful weaving even between falling cups
+      if (Math.abs(dodgeForce) < 0.08) dodgeForce += Math.sin(t * 4.2) * 0.45;
+      dodgeVx = (dodgeVx + dodgeForce) * 0.90;
+      const maxSpd = 5.4;
+      if (dodgeVx > maxSpd) dodgeVx = maxSpd;
+      if (dodgeVx < -maxSpd) dodgeVx = -maxSpd;
+      dodgeX += dodgeVx;
+      if (dodgeX < 46) { dodgeX = 46; dodgeVx = Math.abs(dodgeVx) * 0.8 + 1.6; }
+      if (dodgeX > FW - 46) { dodgeX = FW - 46; dodgeVx = -Math.abs(dodgeVx) * 0.8 - 1.6; }
+      const dodgeTilt = Math.max(-0.22, Math.min(0.22, dodgeVx * 0.045));
+      const dodgeMood = Math.abs(dodgeVx) > 2.2 ? 'anxious' : 'scared';
+      drawApprovedCoffeeSprite(charCtx, dodgeX, 636, 0.54, dodgeMood, t, 1, 1, dodgeTilt);
+    } else {
+      // Joyful parabolic leap from wherever he finished dodging right onto the coffee cup mountain summit!
+      const hopT = Math.min(1, (elapsed - pileSettledAt) / 0.58);
+      const ease = 1 - Math.pow(1 - hopT, 3);
+      const startX = dodgeEndX, startY = 636;
+      const sx = startX + (summitTarget.x - startX) * ease;
+      const sy = startY + (summitTarget.y - startY) * ease - Math.sin(hopT * Math.PI) * 115;
+
+      let landSX = 1.0, landSY = 1.0;
+      if (hopT >= 1) {
+        const after = elapsed - (pileSettledAt + 0.58);
+        if (after < 0.45) {
+          const dec = Math.exp(-after * 7);
+          landSX = 1 + Math.sin(after * 24) * 0.16 * dec;
+          landSY = 1 - Math.sin(after * 24) * 0.14 * dec;
+        }
+      }
+      drawApprovedCoffeeSprite(charCtx, sx, sy, 0.62, hopT >= 1 ? 'smug-sit' : 'happy', t, landSX, landSY);
+    }
+
+    for (const p of cupSplashes) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.life -= 0.032;
+      if (p.life > 0) {
+        charCtx.globalAlpha = p.life; charCtx.fillStyle = p.color;
+        charCtx.beginPath(); charCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2); charCtx.fill();
+      }
+    }
+    charCtx.globalAlpha = 1;
+    cupSplashes = cupSplashes.filter(p => p.life > 0);
+  }
+
+  // =======================================================
+  // SLIDE 1: Coffee Tank vs 130 Mineral Water Bottles + Walking Sprite!
+  // =======================================================
+  if (currentSlide === 1) {
+    const fill = 1 - Math.pow(1 - Math.min(1, elapsed / 1.5), 3);
+    document.getElementById('numBottles').textContent = Math.round(totalBottlesVal * fill);
+
+    // Left: Big Clear Coffee Tank (65.1 L) — cleanly below text, well above Sprite!
+    const tx = 26, ty = 268, tw = 124, th = 216;
+    fxCtx.save();
+    fxCtx.strokeStyle = 'rgba(255,235,205,0.45)'; fxCtx.lineWidth = 2;
+    fxCtx.beginPath(); fxCtx.roundRect(tx, ty, tw, th, 18); fxCtx.stroke();
+    fxCtx.clip();
+    const liqH = (th - 18) * fill;
+    const liqY = ty + th - liqH;
+    const lg = fxCtx.createLinearGradient(0, liqY, 0, ty + th);
+    lg.addColorStop(0, '#f2be7a'); lg.addColorStop(0.18, '#8a4c26'); lg.addColorStop(1, '#33170a');
+    fxCtx.fillStyle = lg;
+    fxCtx.beginPath(); fxCtx.moveTo(tx, ty + th);
+    for (let x = tx; x <= tx + tw; x += 6) {
+      fxCtx.lineTo(x, liqY + Math.sin(x * 0.06 + t * 4) * 4);
+    }
+    fxCtx.lineTo(tx + tw, ty + th); fxCtx.closePath(); fxCtx.fill();
+    fxCtx.restore();
+
+    fxCtx.fillStyle = '#fff5e4'; fxCtx.font = '700 14px "HanziPen SC", cursive';
+    fxCtx.textAlign = 'center';
+    fxCtx.fillText(`${totalLitersVal.toFixed(1)} L 浓缩拿铁`, tx + tw/2, ty + th + 22);
+
+    // Right: Mineral Water Bottles Stacking Up
+    const bx0 = 172, by0 = 270, cols = 10, maxShowB = Math.min(130, totalBottlesVal), rows = Math.max(1, Math.ceil(maxShowB / cols));
+    const shownCount = Math.round(totalBottlesVal * fill);
+    const drawCount = Math.min(130, shownCount);
+    for (let i = 0; i < drawCount; i++) {
+      const col = i % cols;
+      const row = rows - 1 - Math.floor(i / cols);
+      const bx = bx0 + col * 16.5;
+      const by = by0 + row * 16.6;
+      fxCtx.fillStyle = 'rgba(130, 210, 255, 0.78)';
+      fxCtx.beginPath(); fxCtx.roundRect(bx, by + 3, 11, 12.5, 3); fxCtx.fill();
+      fxCtx.fillStyle = '#e8f7ff';
+      fxCtx.fillRect(bx + 3, by, 5, 3);
+      fxCtx.fillStyle = 'rgba(255,255,255,0.45)';
+      fxCtx.fillRect(bx + 2, by + 6, 7, 3);
+    }
+    fxCtx.fillStyle = '#9be0ff'; fxCtx.font = '700 14px "HanziPen SC", cursive';
+    fxCtx.textAlign = 'center';
+    fxCtx.fillText(`= ${shownCount} 瓶 500ml 矿泉水`, bx0 + 80, ty + th + 22);
+
+    // Asymmetric editorial layout: Little Black stands at bottom-right watching the 130 bottles stack up (balanced with bottom-left note!)
+    drawApprovedCoffeeSprite(charCtx, FW - 66, 626, 0.60, fill < 0.96 ? 'scared' : 'happy', t);
+  }
+
+  // =======================================================
+  // SLIDE 2: Giant Exaggerated Physics Bubbles (70% Area!) + Relaxed Little Black Lounging ON #1 Champion Bubble!
+  // =======================================================
+  if (currentSlide === 2) {
+    const topB = 238, botB = FH - 48, leftB = 8, rightB = FW - 8;
+    for (let i = 0; i < bigBubbles.length; i++) {
+      const a = bigBubbles[i];
+      a.x += a.vx; a.y += a.vy;
+      a.vx += (FW * 0.5 - a.x) * 0.00035;
+      a.vy += (485 - a.y) * 0.00035;
+      a.vx *= 0.99; a.vy *= 0.99;
+      // Reserve extra headroom above #1 champion bubble so lounging Little Black never touches the top text!
+      const myTopB = i === 0 ? 276 : topB;
+      if (a.x - a.r < leftB)  { a.x = leftB + a.r;  a.vx = Math.abs(a.vx) * 0.9; }
+      if (a.x + a.r > rightB) { a.x = rightB - a.r; a.vx = -Math.abs(a.vx) * 0.9; }
+      if (a.y - a.r < myTopB) { a.y = myTopB + a.r; a.vy = Math.abs(a.vy) * 0.9; }
+      if (a.y + a.r > botB)   { a.y = botB - a.r;   a.vy = -Math.abs(a.vy) * 0.9; }
+      for (let j = i + 1; j < bigBubbles.length; j++) {
+        const b = bigBubbles[j];
+        const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
+        const minD = a.r + b.r + 4;
+        if (dist < minD) {
+          const ov = (minD - dist) * 0.5, nx = dx / dist, ny = dy / dist;
+          a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+          a.vx -= nx * 0.12; a.vy -= ny * 0.12; b.vx += nx * 0.12; b.vy += ny * 0.12;
+        }
+      }
+    }
+    const pop = 1 - Math.pow(1 - Math.min(1, elapsed * 2.4), 3);
+    for (const b of bigBubbles) {
+      const rr = b.r * (0.3 + 0.7 * pop);
+      const g2 = fxCtx.createRadialGradient(b.x - rr*0.32, b.y - rr*0.32, rr*0.08, b.x, b.y, rr);
+      g2.addColorStop(0, b.color + '88');
+      g2.addColorStop(0.68, b.color + '34');
+      g2.addColorStop(1, b.color + '14');
+      fxCtx.fillStyle = g2;
+      fxCtx.beginPath(); fxCtx.arc(b.x, b.y, rr, 0, Math.PI * 2); fxCtx.fill();
+      fxCtx.strokeStyle = b.color + 'cc'; fxCtx.lineWidth = 2; fxCtx.stroke();
+      // Bubble glossy arc
+      fxCtx.strokeStyle = 'rgba(255,255,255,0.45)'; fxCtx.lineWidth = 2.5; fxCtx.lineCap = 'round';
+      fxCtx.beginPath(); fxCtx.arc(b.x, b.y, rr * 0.76, Math.PI * 1.15, Math.PI * 1.48); fxCtx.stroke();
+
+      fxCtx.fillStyle = '#fffdf8';
+      fxCtx.font = `700 ${Math.max(14, rr * 0.28)}px "HanziPen SC", cursive`;
+      fxCtx.textAlign = 'center'; fxCtx.textBaseline = 'middle';
+      fxCtx.fillText(b.name, b.x, b.y - 9);
+      fxCtx.fillStyle = '#ffe5bc';
+      fxCtx.font = `700 ${Math.max(13, rr * 0.25)}px "HanziPen SC", cursive`;
+      fxCtx.fillText(`${b.cups} 杯`, b.x, b.y + 13);
+    }
+
+    // Slide 2 Sprite: Relaxed Little Black lazily lounging RIGHT ON TOP of the #1 Champion (Manner) bubble!
+    const champ = bigBubbles[0];
+    if (champ) {
+      const champR = champ.r * (0.3 + 0.7 * pop);
+      const sway = Math.max(-0.14, Math.min(0.14, champ.vx * 0.045)) + Math.sin(t * 2.0) * 0.025;
+      drawApprovedCoffeeSprite(charCtx, champ.x, champ.y - champR - 9, 0.50, 'relaxed', t, 1, 1, sway);
+    }
+  }
+
+  // =======================================================
+  // SLIDE 3: Realistic P-QRS-T Heartbeat ECG (Daily + Valley + Peak!)
+  // =======================================================
+  if (currentSlide === 3) {
+    const baseY = 518;
+    // Medical ECG grid lines
+    fxCtx.strokeStyle = 'rgba(255, 160, 130, 0.08)'; fxCtx.lineWidth = 1;
+    for (let y = 390; y <= 630; y += 24) { fxCtx.beginPath(); fxCtx.moveTo(14, y); fxCtx.lineTo(FW - 14, y); fxCtx.stroke(); }
+    for (let x = 14; x <= FW - 14; x += 24) { fxCtx.beginPath(); fxCtx.moveTo(x, 390); fxCtx.lineTo(x, 630); fxCtx.stroke(); }
+
+    // Labels for Daily / Valley / Peak zones
+    fxCtx.font = '700 12px "HanziPen SC", cursive';
+    fxCtx.fillStyle = 'rgba(130, 230, 175, 0.82)'; fxCtx.textAlign = 'left';
+    fxCtx.fillText('日常平稳段', 20, 412);
+    fxCtx.fillStyle = 'rgba(160, 195, 255, 0.82)'; fxCtx.textAlign = 'center';
+    fxCtx.fillText('午后犯困低谷', FW * 0.44, 622);
+    fxCtx.fillStyle = 'rgba(255, 126, 98, 0.95)'; fxCtx.textAlign = 'right';
+    fxCtx.fillText('⚡ 4杯峰值过载', FW - 20, 412);
+
+    // Helper: Realistic P-QRS-T wave height at x
+    const evalECG = (x) => {
+      const nx = x / FW; // 0..1 across screen
+      const scroll = (x * 0.045 - t * (crazyMode === 'day' ? 5.2 : 3.6));
+      const cycle = ((scroll % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+
+      // Regional envelope: calm left -> sleepy valley mid -> huge overload peak right!
+      let amp = 24;
+      let drift = 0;
+      if (nx > 0.30 && nx < 0.56) {
+        // Sleepy valley dip
+        drift = Math.sin(((nx - 0.30) / 0.26) * Math.PI) * 34;
+        amp = 14;
+      } else if (nx >= 0.56) {
+        // Crazy caffeine overload peak!
+        amp = (crazyMode === 'day' ? 92 : (crazyMode === 'week' ? 74 : 62)) * (0.65 + 0.35 * Math.sin(((nx - 0.56) / 0.44) * Math.PI));
+      }
+
+      // Authentic P-QRS-T cardiac shape inside cycle [0..2pi]
+      let w = 0;
+      if (cycle > 1.2 && cycle < 1.8) w = -Math.sin((cycle - 1.2) / 0.6 * Math.PI) * (amp * 0.14); // P wave
+      else if (cycle >= 2.0 && cycle < 2.25) w = (cycle - 2.0) / 0.25 * (amp * 0.22); // Q dip
+      else if (cycle >= 2.25 && cycle < 2.55) w = -(Math.sin((cycle - 2.25) / 0.30 * Math.PI) * amp); // Sharp R peak!
+      else if (cycle >= 2.55 && cycle < 2.85) w = Math.sin((cycle - 2.55) / 0.30 * Math.PI) * (amp * 0.34); // S trough
+      else if (cycle >= 3.2 && cycle < 4.1) w = -Math.sin((cycle - 3.2) / 0.9 * Math.PI) * (amp * 0.22); // T wave
+      return baseY + drift + w;
+    };
+
+    // Draw glowing multi-color ECG line
+    fxCtx.save();
+    const grad = fxCtx.createLinearGradient(14, 0, FW - 14, 0);
+    grad.addColorStop(0, '#7ae8a8');
+    grad.addColorStop(0.45, '#8ec2ff');
+    grad.addColorStop(0.75, '#ff7757');
+    grad.addColorStop(1, '#ffd078');
+    fxCtx.strokeStyle = grad;
+    fxCtx.lineWidth = 3.0;
+    fxCtx.shadowColor = 'rgba(255, 118, 86, 0.65)'; fxCtx.shadowBlur = 12;
+    fxCtx.beginPath();
+    for (let x = 14; x <= FW - 14; x += 2) {
+      const y = evalECG(x);
+      if (x === 14) fxCtx.moveTo(x, y); else fxCtx.lineTo(x, y);
+    }
+    fxCtx.stroke();
+    fxCtx.restore();
+
+    // Slide 3 Sprite: Sitting RIGHT ON the living ECG curve, riding the heartbeat peaks & valley!
+    const ecgMood = crazyMode === 'day' ? 'anxious' : (crazyMode === 'week' ? 'nervous' : 'bored');
+    const ecgAnchorX = crazyMode === 'day' ? FW * 0.74 : (crazyMode === 'week' ? FW * 0.56 : FW * 0.44);
+    const curveY = evalECG(ecgAnchorX);
+    const slope = (evalECG(ecgAnchorX + 8) - evalECG(ecgAnchorX - 8)) / 16;
+    const targetY = curveY - 30;
+    const targetTilt = Math.max(-0.24, Math.min(0.24, Math.atan(slope) * 0.45));
+    ecgSpriteY += (targetY - ecgSpriteY) * 0.28;
+    ecgSpriteTilt += (targetTilt - ecgSpriteTilt) * 0.22;
+    drawApprovedCoffeeSprite(charCtx, ecgAnchorX, ecgSpriteY, 0.54, ecgMood, t, 1, 1, ecgSpriteTilt, true);
+  }
+
+  // =======================================================
+  // SLIDE 4: Farthest Coffee (Sprite Riding Paper Plane on Glowing Arc!)
+  // =======================================================
+  if (currentSlide === 4) {
+    const ax = 54, ay = 468, bx = 304, by = 320, cx = 175, cy = 246;
+    fxCtx.strokeStyle = 'rgba(245,214,155,0.10)'; fxCtx.lineWidth = 1;
+    for (let r = 46; r <= 184; r += 46) { fxCtx.beginPath(); fxCtx.arc(ax, ay, r, 0, Math.PI * 2); fxCtx.stroke(); }
+
+    fxCtx.save(); fxCtx.setLineDash([5, 6]);
+    fxCtx.strokeStyle = 'rgba(245,214,155,0.32)'; fxCtx.lineWidth = 1.8;
+    fxCtx.beginPath(); fxCtx.moveTo(ax, ay); fxCtx.quadraticCurveTo(cx, cy, bx, by); fxCtx.stroke();
+    fxCtx.restore();
+
+    const prog = Math.min(1, elapsed / 1.8);
+    const steps = 42, maxI = Math.floor(steps * prog);
+    let hx = ax, hy = ay;
+    fxCtx.save();
+    fxCtx.strokeStyle = '#ffd996'; fxCtx.lineWidth = 3;
+    fxCtx.shadowColor = 'rgba(255,217,150,0.8)'; fxCtx.shadowBlur = 12;
+    fxCtx.beginPath();
+    for (let i = 0; i <= maxI; i++) {
+      const u = i / steps, iu = 1 - u;
+      const px = iu*iu*ax + 2*iu*u*cx + u*u*bx;
+      const py = iu*iu*ay + 2*iu*u*cy + u*u*by;
+      if (i === 0) fxCtx.moveTo(px, py); else fxCtx.lineTo(px, py);
+      hx = px; hy = py;
+    }
+    fxCtx.stroke(); fxCtx.restore();
+
+    for (const [px, py, lbl] of [[ax, ay, `常驻地 · ${shareHomeCity}`], [bx, by, `最远 · ${shareRemoteCity}`]]) {
+      fxCtx.fillStyle = '#fff5e0'; fxCtx.beginPath(); fxCtx.arc(px, py, 5, 0, Math.PI * 2); fxCtx.fill();
+      fxCtx.font = '700 13px "HanziPen SC", cursive'; fxCtx.fillStyle = '#ffe9c4';
+      fxCtx.textAlign = px < FW * 0.5 ? 'left' : 'right';
+      fxCtx.fillText(lbl, px < FW * 0.5 ? px - 4 : px + 4, py + 24);
+    }
+
+    // Gentle heroic banking angle along the flight arc (clamped so Little Black keeps his cute upright proportions!)
+    const uHead = Math.min(0.99, prog);
+    const dxArc = 2 * (1 - uHead) * (cx - ax) + 2 * uHead * (bx - cx);
+    const dyArc = 2 * (1 - uHead) * (cy - ay) + 2 * uHead * (by - cy);
+    const rawAngle = Math.atan2(dyArc, dxArc);
+    const gentleBank = Math.max(-0.28, Math.min(0.32, rawAngle * 0.45 + 0.18));
+    drawApprovedCoffeeSprite(charCtx, hx, hy - 22, 0.56, 'brave-fly', t, 1, 1, gentleBank);
+  }
+
+  // =======================================================
+  // SLIDE 5: Happy Sitting Little Black perched flush on the top-right rim of Zine Paper, cleanly below FINAL kicker!
+  // =======================================================
+  if (currentSlide === 5) {
+    drawApprovedCoffeeSprite(charCtx, FW - 64, 148, 0.44, 'happy-sit', t);
+  }
+
+  fxCtx.restore();
+  charCtx.restore();
+
+  // =======================================================
+  // BESPOKE COFFEE-STORY TRANSITION OVERLAYS (Unique per Act!)
+  // =======================================================
+  if (elapsed < 0.68) {
+    const p = elapsed / 0.68;
+    charCtx.save();
+
+    if (transType === 'liquid-wave') {
+      // Act 1 -> 2: Rich Espresso + Crema Foam Double Wave surges up & gracefully drains away!
+      const wavePeak = Math.sin(Math.min(1, p) * Math.PI);
+      const waveY = FH - wavePeak * (FH * 0.72);
+      const wg = charCtx.createLinearGradient(0, waveY - 24, 0, FH);
+      wg.addColorStop(0, 'rgba(246, 212, 158, 0.92)'); // Silky crema foam crest
+      wg.addColorStop(0.14, 'rgba(154, 86, 42, 0.88)');
+      wg.addColorStop(1, 'rgba(46, 22, 11, 0.94)');
+      charCtx.globalAlpha = Math.sin(p * Math.PI);
+      charCtx.fillStyle = wg;
+      charCtx.beginPath();
+      charCtx.moveTo(0, FH);
+      for (let x = 0; x <= FW; x += 12) {
+        const y = waveY + Math.sin(x * 0.025 + p * 10) * 16 + Math.cos(x * 0.015 - p * 6) * 8;
+        charCtx.lineTo(x, y);
+      }
+      charCtx.lineTo(FW, FH); charCtx.closePath(); charCtx.fill();
+
+    } else if (transType === 'bubble-surge') {
+      // Act 2 -> 3: Fizzy Espresso & Milk Bubbles erupt upward across the screen!
+      const fade = 1 - Math.max(0, (p - 0.65) / 0.35);
+      charCtx.globalAlpha = fade * 0.85;
+      for (const b of transBubbles) {
+        b.y -= b.vy;
+        const bx = b.x + Math.sin(p * 12 + b.wob) * 10;
+        const bg2 = charCtx.createRadialGradient(bx - b.r*0.3, b.y - b.r*0.3, 2, bx, b.y, b.r);
+        bg2.addColorStop(0, b.col + 'cc'); bg2.addColorStop(1, b.col + '18');
+        charCtx.fillStyle = bg2;
+        charCtx.beginPath(); charCtx.arc(bx, b.y, b.r, 0, Math.PI * 2); charCtx.fill();
+        charCtx.strokeStyle = 'rgba(255,255,255,0.45)'; charCtx.lineWidth = 1.4; charCtx.stroke();
+      }
+
+    } else if (transType === 'ecg-scan') {
+      // Act 3 -> 4: High-energy Caffeine Heartbeat Scanner Beam sweeps left -> right!
+      const scanX = -40 + p * (FW + 120);
+      const beamAlpha = Math.sin(p * Math.PI);
+      const sg = charCtx.createLinearGradient(scanX - 90, 0, scanX + 24, 0);
+      sg.addColorStop(0, 'rgba(255, 118, 84, 0)');
+      sg.addColorStop(0.75, `rgba(255, 126, 92, ${(beamAlpha * 0.32).toFixed(3)})`);
+      sg.addColorStop(1, `rgba(255, 226, 176, ${(beamAlpha * 0.85).toFixed(3)})`);
+      charCtx.fillStyle = sg;
+      charCtx.fillRect(scanX - 90, 0, 114, FH);
+      // Crisp glowing pulse spike right on the scanner head
+      charCtx.strokeStyle = `rgba(255, 240, 210, ${(beamAlpha * 0.95).toFixed(3)})`;
+      charCtx.lineWidth = 2.6;
+      charCtx.beginPath();
+      charCtx.moveTo(scanX, 0);
+      charCtx.lineTo(scanX, FH * 0.48);
+      charCtx.lineTo(scanX - 14, FH * 0.50);
+      charCtx.lineTo(scanX + 22, FH * 0.53);
+      charCtx.lineTo(scanX - 10, FH * 0.56);
+      charCtx.lineTo(scanX, FH * 0.58);
+      charCtx.lineTo(scanX, FH);
+      charCtx.stroke();
+
+    } else if (transType === 'cloud-fly') {
+      // Act 4 -> 5: Warm sunset clouds & contrail speed streaks whoosh past as we take flight!
+      const fade = Math.sin(p * Math.PI);
+      charCtx.globalAlpha = fade * 0.58;
+      for (const cl of transClouds) {
+        cl.x -= cl.spd;
+        cl.y += cl.spd * 0.22;
+        charCtx.fillStyle = 'rgba(255, 236, 206, 0.52)';
+        charCtx.beginPath();
+        charCtx.arc(cl.x, cl.y, cl.r, 0, Math.PI * 2);
+        charCtx.arc(cl.x + cl.r * 0.65, cl.y + 8, cl.r * 0.72, 0, Math.PI * 2);
+        charCtx.arc(cl.x - cl.r * 0.6, cl.y + 10, cl.r * 0.65, 0, Math.PI * 2);
+        charCtx.fill();
+      }
+      charCtx.strokeStyle = 'rgba(255, 228, 178, 0.65)'; charCtx.lineWidth = 2; charCtx.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        const sx = FW * 1.1 - p * (FW * 1.8) + i * 35;
+        const sy = 150 + i * 95;
+        charCtx.beginPath(); charCtx.moveTo(sx, sy); charCtx.lineTo(sx + 68, sy - 16); charCtx.stroke();
+      }
+
+    } else if (transType === 'receipt-print') {
+      // Act 5 -> 6: Crisp thermal printer light-slot shimmer as the Zine Receipt slides out!
+      const fade = Math.sin(p * Math.PI);
+      const slotY = 148;
+      const rg = charCtx.createLinearGradient(0, slotY - 12, 0, slotY + 26);
+      rg.addColorStop(0, 'rgba(255, 236, 198, 0)');
+      rg.addColorStop(0.45, `rgba(255, 240, 210, ${(fade * 0.45).toFixed(3)})`);
+      rg.addColorStop(1, 'rgba(255, 236, 198, 0)');
+      charCtx.fillStyle = rg;
+      charCtx.fillRect(18, slotY - 12, FW - 36, 38);
+    }
+
+    charCtx.restore();
+  }
+
+  requestAnimationFrame(render);
+}
+
+goTo(0);
+
+// Hydrate real user stats from #d=<base64url> when opened via iOS App share link!
+if (SHARE_DATA) {
+  const y = SHARE_DATA.y || 2026;
+  totalRealCups = Math.max(1, Number(SHARE_DATA.c) || 186);
+  totalLitersVal = Number(SHARE_DATA.l) || +(totalRealCups * 0.35).toFixed(1);
+  totalBottlesVal = Math.max(1, Number(SHARE_DATA.wb) || Math.round(totalLitersVal / 0.5));
+  const dailyMg = Number(SHARE_DATA.cmg) || +(totalRealCups * 150 / 365).toFixed(1);
+  const indieCount = Number(SHARE_DATA.ind) || 0;
+  const brandArr = Array.isArray(SHARE_DATA.b) && SHARE_DATA.b.length ? SHARE_DATA.b : [['Manner', totalRealCups]];
+  const topBrand = brandArr[0][0];
+  const topBrandCups = brandArr[0][1];
+
+  document.title = `我的 ${y} 咖啡因手账（${totalRealCups}杯）· 家庭财务师`;
+  const tagEl = document.querySelector('.brand-tag');
+  if (tagEl) {
+    tagEl.textContent = '';
+    const dot = document.createElement('span'); dot.className = 'brand-dot';
+    tagEl.appendChild(dot);
+    tagEl.appendChild(document.createTextNode(` ${y} 咖啡因手账特辑`));
+  }
+  document.getElementById('numCups').textContent = totalRealCups;
+  document.getElementById('numLiters').textContent = totalLitersVal.toFixed(1);
+  document.getElementById('btnStart').textContent = `翻开我的 ${y}`;
+  document.getElementById('zNo').textContent = `NO. ${y}-COFFEE`;
+
+  const s1Sub = document.querySelector('[data-slide="1"] .subcopy');
+  if (s1Sub) {
+    s1Sub.textContent = '';
+    s1Sub.appendChild(document.createTextNode('日均 '));
+    const stMg = document.createElement('strong'); stMg.textContent = `${dailyMg.toFixed(1)} mg`;
+    s1Sub.appendChild(stMg);
+    s1Sub.appendChild(document.createTextNode(' 咖啡因，刚好灌满 '));
+    const stB = document.createElement('strong');
+    const spB = document.createElement('span'); spB.id = 'numBottles'; spB.textContent = '0';
+    stB.appendChild(spB);
+    stB.appendChild(document.createTextNode(' 瓶矿泉水'));
+    s1Sub.appendChild(stB);
+    s1Sub.appendChild(document.createTextNode('。'));
+  }
+  const dpc = Math.max(1, Math.round(365 / totalRealCups));
+  const s1Quote = document.querySelector('[data-slide="1"] .hand');
+  if (s1Quote) {
+    s1Quote.textContent = '';
+    s1Quote.appendChild(document.createTextNode(dpc <= 1 ? '“平均几乎每天 1 杯，' : `“平均每 ${dpc} 天 1 杯，`));
+    s1Quote.appendChild(document.createElement('br'));
+    s1Quote.appendChild(document.createTextNode('刚好接住所有犯困时刻”'));
+  }
+
+  // Update brand bubbles
+  const bColors = ['#f3be7a', '#7ea8ff', '#58c992', '#dfd0c2', '#ff967d', '#ffe5bd'];
+  BIG_BRANDS.length = 0;
+  brandArr.slice(0, 6).forEach((item, idx) => {
+    BIG_BRANDS.push({ name: String(item[0]), cups: Number(item[1]) || 1, color: bColors[idx % bColors.length] });
+  });
+  initBigBubbles();
+
+  // Update peak day/week/month (pure textContent, zero HTML injection!)
+  if (Array.isArray(SHARE_DATA.pd)) CRAZY_INFO.day = { val: String(SHARE_DATA.pd[1]), u: '杯', bpm: `♥ ${SHARE_DATA.pd[2]} BPM`, copy: String(SHARE_DATA.pd[3]) };
+  if (Array.isArray(SHARE_DATA.pw)) CRAZY_INFO.week = { val: String(SHARE_DATA.pw[1]), u: '杯', bpm: `♥ ${SHARE_DATA.pw[2]} BPM`, copy: String(SHARE_DATA.pw[3]) };
+  if (Array.isArray(SHARE_DATA.pm)) CRAZY_INFO.month = { val: String(SHARE_DATA.pm[1]), u: '杯', bpm: `♥ ${SHARE_DATA.pm[2]} BPM`, copy: String(SHARE_DATA.pm[3]) };
+  document.getElementById('crazyVal').textContent = CRAZY_INFO.day.val;
+  document.getElementById('bpmReadout').textContent = CRAZY_INFO.day.bpm;
+  document.getElementById('crazyCopy').textContent = CRAZY_INFO.day.copy;
+
+  // Update farthest coffee
+  if (Array.isArray(SHARE_DATA.f)) {
+    shareHomeCity = String(SHARE_DATA.f[0] || '常驻地');
+    shareRemoteCity = String(SHARE_DATA.f[1] || shareHomeCity);
+    const distKm = Number(SHARE_DATA.f[2]) || 0;
+    const merch = String(SHARE_DATA.f[3] || topBrand);
+    const dtStr = String(SHARE_DATA.f[4] || '');
+    const isRemote = !!SHARE_DATA.f[5];
+    document.getElementById('numDist').textContent = isRemote ? distKm.toLocaleString() : shareHomeCity;
+    const uEl = document.querySelector('[data-slide="4"] .mega-num .u');
+    if (uEl && !isRemote) uEl.textContent = '';
+    const noteEl = document.querySelector('[data-slide="4"] .glass-note');
+    if (noteEl) {
+      const divs = noteEl.querySelectorAll('div');
+      if (divs[0]) divs[0].textContent = dtStr;
+      if (divs[1]) divs[1].textContent = merch;
+    }
+    document.getElementById('zrFar').textContent = isRemote ? `${distKm.toLocaleString()} km · ${shareRemoteCity}` : `${shareHomeCity} · ${merch}`;
+  }
+
+  // Apply copy set & resolve dynamic brand/city names safely via DOM text nodes
+  if (typeof SHARE_DATA.ci === 'number') applyCoffeeCopy(SHARE_DATA.ci);
+  const btEl = document.getElementById('cBrandTitle');
+  if (btEl) {
+    btEl.textContent = '';
+    btEl.appendChild(document.createTextNode(`${brandArr.length} 个品牌里，`));
+    const spBrand = document.createElement('span');
+    spBrand.style.color = 'var(--gold)';
+    spBrand.textContent = topBrand;
+    btEl.appendChild(spBrand);
+    btEl.appendChild(document.createTextNode(' 最懂你'));
+  }
+  document.getElementById('cBrandSub').textContent = indieCount > 0
+    ? `${topBrandCups} 杯稳居主场，还偶遇了 ${indieCount} 家独立小店。`
+    : `全年回购 ${topBrandCups} 杯，妥妥的固定续命搭子。`;
+  document.getElementById('cFarSub').textContent = shareRemoteCity !== shareHomeCity
+    ? `离家最远的那口熟悉风味，落在 ${shareRemoteCity} 街头。`
+    : `今年的所有咖啡足迹，都温柔留在熟悉的城市街角。`;
+
+  // Update receipt stickers & lines
+  document.getElementById('st1').textContent = `#${topBrand}股东`;
+  document.getElementById('st2').textContent = `#单日${CRAZY_INFO.day.val}杯`;
+  document.getElementById('st3').textContent = `#${totalBottlesVal}瓶矿泉水`;
+  document.getElementById('zrCups').textContent = `${totalRealCups} 杯 / ${totalLitersVal.toFixed(1)} L`;
+  document.getElementById('zrCaff').textContent = `${dailyMg.toFixed(1)} mg / 天`;
+  document.getElementById('zrBrands').textContent = indieCount > 0 ? `${brandArr.length} 家（含 ${indieCount} 家独立店）` : `${brandArr.length} 家品牌`;
+
+  // Privacy: if spend omitted in URL, hide spend row AND hide toggle so receiver never sees spend!
+  if (typeof SHARE_DATA.sp === 'number' && SHARE_DATA.sp > 0) {
+    shareHasSpend = true;
+    document.getElementById('zrSpend').textContent = `¥${Math.round(SHARE_DATA.sp).toLocaleString()}`;
+    document.getElementById('spendLine').style.display = 'flex';
+    privacyOn = false;
+    document.getElementById('privacySw').classList.remove('on');
+  } else {
+    document.getElementById('privacyRow').style.display = 'none';
+    document.getElementById('spendLine').style.display = 'none';
+  }
+
+  initFallingCups();
+}
+
+requestAnimationFrame(render);
+</script>
+</body>
+</html>
