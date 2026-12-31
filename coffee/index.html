@@ -1838,13 +1838,7 @@ function initBespokeTransition(toIdx) {
   } else if (toIdx === 3) {
     transType = 'none';
   } else if (toIdx === 4) {
-    transType = 'cloud-fly';
-    transClouds = Array.from({ length: 8 }, (_, i) => ({
-      x: FW + 60 + i * 55 + Math.random() * 40,
-      y: 120 + (i % 4) * 155 + (Math.random() - 0.5) * 40,
-      r: 46 + Math.random() * 44,
-      spd: 22 + Math.random() * 14
-    }));
+    transType = 'none';
   } else if (toIdx === 5) {
     transType = 'receipt-print';
   } else {
